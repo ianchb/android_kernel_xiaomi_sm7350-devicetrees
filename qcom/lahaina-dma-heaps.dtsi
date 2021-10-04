@@ -17,13 +17,6 @@
 			qcom,token = <0x20000000>;
 		};
 
-		qcom,display {
-			qcom,dma-heap-name = "qcom,display";
-			qcom,dma-heap-type = <HEAP_TYPE_CMA>;
-			qcom,max-align = <9>;
-			memory-region = <&non_secure_display_memory>;
-		};
-
 		qcom,secure_display {
 			qcom,dma-heap-name = "qcom,secure-display";
 			qcom,dma-heap-type = <HEAP_TYPE_CMA>;
