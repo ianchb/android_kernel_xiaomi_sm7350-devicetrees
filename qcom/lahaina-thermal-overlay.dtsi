@@ -58,6 +58,7 @@
 		};
 	};
 
+#ifndef XIAOMI_LAHAINA_THERMAL
 	pm8350b-bcl-lvl0 {
 		cooling-maps {
 			vbat_modem_l3 {
@@ -110,6 +111,7 @@
 			};
 		};
 	};
+#endif
 
 	pm8350b-bcl-lvl2 {
 		cooling-maps {
@@ -313,7 +315,11 @@
 		};
 	};
 
+#ifdef XIAOMI_LAHAINA_THERMAL
+	xo-therm-step {
+#else
 	xo-therm {
+#endif
 		cooling-maps {
 			cpu4_freq_cdev {
 				trip = <&xo_config0>;

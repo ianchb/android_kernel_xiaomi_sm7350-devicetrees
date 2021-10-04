@@ -1,9 +1,11 @@
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/input/input.h>
 
+#define XIAOMI_LAHAINA_THERMAL
 #include "lahaina-pmic-overlay.dtsi"
-#include "display/lahaina-sde-display-mtp.dtsi"
+#include "display/display/lahaina-sde-display-mtp.dtsi"
 #include "lahaina-thermal-overlay.dtsi"
+#undef XIAOMI_LAHAINA_THERMAL
 
 &spmi_debug_bus {
 	status = "ok";
@@ -329,3 +331,5 @@
 		};
 	};
 };
+
+#include "xiaomi-sm8350-thermal.dtsi"
