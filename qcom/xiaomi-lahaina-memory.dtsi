@@ -1,0 +1,116 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+/delete-node/ &xbl_aop_mem;
+/delete-node/ &pil_video_mem;
+/delete-node/ &pil_slpi_mem;
+/delete-node/ &pil_cdsp_mem;
+/delete-node/ &pil_ipa_fw_mem;
+/delete-node/ &pil_ipa_gsi_mem;
+/delete-node/ &pil_gpu_mem;
+/delete-node/ &pil_spss_mem;
+/delete-node/ &pil_modem_mem;
+/delete-node/ &spu_tz_shared_mem;
+/delete-node/ &hyp_reserved_mem;
+/delete-node/ &pil_trustedvm_mem;
+/delete-node/ &qrtr_shbuf;
+/delete-node/ &chan0_shbuf;
+/delete-node/ &chan1_shbuf;
+
+&reserved_memory {
+	xbl_aop_mem: xbl_aop_region@80600000 {
+		no-map;
+		reg = <0x0 0x80600000 0x0 0x260000>;
+	};
+
+	pil_video_mem: pil_video_region@85700000 {
+		no-map;
+		reg = <0x0 0x85700000 0x0 0x500000>;
+	};
+
+	pil_slpi_mem: pil_slpi_region@89a00000 {
+		no-map;
+		reg = <0x0 0x89a00000 0x0 0x2f00000>;
+	};
+
+	pil_cdsp_mem: pil_cdsp_region@8c900000 {
+		no-map;
+		reg = <0x0 0x8c900000 0x0 0x1e00000>;
+	};
+
+	pil_ipa_fw_mem: pil_ipa_fw_region@8e700000 {
+		no-map;
+		reg = <0x0 0x8e700000 0x0 0x10000>;
+	};
+
+	pil_ipa_gsi_mem: pil_ipa_gsi_region@8e710000 {
+		no-map;
+		reg = <0x0 0x8e710000 0x0 0xa000>;
+	};
+
+	pil_gpu_mem: pil_gpu_region@8e71a000 {
+		no-map;
+		reg = <0x0 0x8e71a000 0x0 0x2000>;
+	};
+
+	pil_spss_mem: pil_spss_region@8e800000 {
+		no-map;
+		reg = <0x0 0x8e800000 0x0 0x100000>;
+	};
+
+	pil_modem_mem: modem_region@8f000000 {
+		no-map;
+		reg = <0x0 0x8f000000 0x0 0x10000000>;
+	};
+};
+
+&pil_adsp_mem {
+	reg = <0x0 0x86100000 0x0 0x3900000>;
+};
+
+&removed_mem {
+	reg = <0x0 0xd8800000 0x0 0xa000000>;
+};
+
+&qseecom_mem {
+	size = <0x0 0x1800000>;
+};
+
+&dfps_data_memory {
+	reg = <0x0 0xec900000 0x0 0x0100000>;
+};
+
+&soc {
+	/* The Xiaomi SLPI reservation covers the reference board's SPU heap. */
+	qcom,dma-heaps {
+		/delete-node/ qcom,secure_sp_tz;
+	};
+
+	qcom,msm-imem@146bf000 {
+		display_config_offset@ba4 {
+			compatible = "qcom,msm-imem-display_config_offset";
+			reg = <0xba4 0x10>;
+		};
+	};
+
+	qcom,svm_neuron_block {
+		channel@0 {
+			/delete-property/ shared-buffer;
+		};
+
+		channel@1 {
+			/delete-property/ shared-buffer;
+		};
+	};
+
+	qrtr-haven {
+		/delete-property/ shared-buffer;
+	};
+
+	qcom,rmtfs_sharedmem@0 {
+		reg = <0x0 0x300000>;
+	};
+
+	qcom,trustedvm@d0800000 {
+		/delete-property/ memory-region;
+	};
+};

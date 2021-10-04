@@ -1,0 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+&splash_memory {
+	reg = <0x0 0xea600000 0x0 0x2300000>;
+};
