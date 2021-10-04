@@ -37,6 +37,39 @@ properties:
     minItems: 1
     maxItems: 2
 
+  interrupts:
+    minItems: 1
+    maxItems: 2
+
+  interrupt-names:
+    minItems: 1
+    maxItems: 2
+    items:
+      enum:
+        - kpdpwr-bark
+        - kpdpwr-resin-bark
+
+  qcom,kpdpwr-reset:
+    description: |
+      Optional PMK8350 power-key reset policy. The first two cells hold the
+      S1 and S2 delays in milliseconds. The final cell selects warm reset
+      (1) or hard reset (7). Requires a kpdpwr-bark interrupt.
+    $ref: /schemas/types.yaml#/definitions/uint32-array
+    items:
+      - maximum: 10256
+      - maximum: 2000
+      - enum: [1, 7]
+
+  qcom,kpdpwr-resin-reset:
+    description: |
+      Optional PMK8350 power-key and resin reset policy. Uses the same
+      cells as qcom,kpdpwr-reset and requires a kpdpwr-resin-bark interrupt.
+    $ref: /schemas/types.yaml#/definitions/uint32-array
+    items:
+      - maximum: 10256
+      - maximum: 2000
+      - enum: [1, 7]
+
   pwrkey:
     type: object
     $ref: /schemas/input/qcom,pm8941-pwrkey.yaml#
@@ -53,6 +86,10 @@ required:
   - compatible
   - reg
 
+dependentRequired:
+  qcom,kpdpwr-reset: [interrupts, interrupt-names]
+  qcom,kpdpwr-resin-reset: [interrupts, interrupt-names]
+
 unevaluatedProperties: false
 
 allOf:
@@ -67,6 +104,8 @@ allOf:
               - qcom,pm8998-pon
     then:
       properties:
+        qcom,kpdpwr-reset: false
+        qcom,kpdpwr-resin-reset: false
         reg:
           maxItems: 1
         reg-names:
