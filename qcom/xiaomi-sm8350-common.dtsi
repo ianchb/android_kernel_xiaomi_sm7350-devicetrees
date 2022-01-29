@@ -333,3 +333,5 @@
 };
 
 #include "xiaomi-sm8350-thermal.dtsi"
+#include "lahaina-audio.dtsi"
+#include "lahaina-audio-overlay.dtsi"
