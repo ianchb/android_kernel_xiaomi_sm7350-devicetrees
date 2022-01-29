@@ -609,7 +609,7 @@
 			clocks = <&gcc GCC_QUPV3_WRAP1_S2_CLK>;
 			pinctrl-names = "default", "sleep";
 			pinctrl-0 = <&qupv3_se10_spi_active>;
-			pinctrl-1 = <&qupv3_se10_spi_sleep>;
+			pinctrl-1 = <&qupv3_se10_spi_sleep &qupv3_se10_spi_sleep_cs>;
 			interrupts = <GIC_SPI 355 IRQ_TYPE_LEVEL_HIGH>;
 			spi-max-frequency = <50000000>;
 			dmas = <&gpi_dma1 0 2 1 64 0>,
