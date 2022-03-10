@@ -3027,6 +3027,20 @@
 					output-high;
 				};
 			};
+
+			pri_tdm_clk_low_active: pri_tdm_clk_low_active {
+				mux {
+					pins = "gpio97";
+					function = "mi2s0_sck";
+				};
+
+				config {
+					pins = "gpio97";
+					drive-strength = <4>;
+					bias-disable;
+					output-high;
+				};
+			};
 		};
 
 		pri_tdm_sync {
@@ -3768,7 +3782,7 @@
 
 				config {
 					pins = "gpio140";
-					bias-disable;
+					bias-pull-down;
 					drive-strength = <2>;
 				};
 			};
