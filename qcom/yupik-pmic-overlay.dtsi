@@ -167,8 +167,20 @@
 	};
 };
 
+#ifdef XIAOMI_YUPIK_THERMAL_ZONES
+#define YUPIK_QUIET_THERM quiet_therm
+#define YUPIK_CAMERA_THERM flash_therm
+#define YUPIK_SDM_SKIN_THERM cpu_therm
+#define YUPIK_REAR_CAM_THERM wifi_therm
+#else
+#define YUPIK_QUIET_THERM quiet-therm
+#define YUPIK_CAMERA_THERM camera-therm
+#define YUPIK_SDM_SKIN_THERM sdm-skin-therm
+#define YUPIK_REAR_CAM_THERM rear-cam-therm
+#endif
+
 &thermal_zones {
-	quiet-therm {
+	YUPIK_QUIET_THERM {
 		polling-delay-passive = <0>;
 		polling-delay = <0>;
 		thermal-sensors = <&pmk8350_adc_tm 0>;
@@ -187,7 +199,7 @@
 		};
 	};
 
-	camera-therm {
+	YUPIK_CAMERA_THERM {
 		polling-delay-passive = <0>;
 		polling-delay = <0>;
 		thermal-sensors = <&pmk8350_adc_tm 1>;
@@ -200,7 +212,7 @@
 		};
 	};
 
-	sdm-skin-therm {
+	YUPIK_SDM_SKIN_THERM {
 		polling-delay-passive = <0>;
 		polling-delay = <0>;
 		thermal-sensors = <&pmk8350_adc_tm 2>;
@@ -213,7 +225,7 @@
 		};
 	};
 
-	rear-cam-therm {
+	YUPIK_REAR_CAM_THERM {
 		polling-delay-passive = <0>;
 		polling-delay = <0>;
 		thermal-sensors = <&pmk8350_adc_tm 3>;
@@ -239,6 +251,11 @@
 		};
 	};
 };
+
+#undef YUPIK_QUIET_THERM
+#undef YUPIK_CAMERA_THERM
+#undef YUPIK_SDM_SKIN_THERM
+#undef YUPIK_REAR_CAM_THERM
 
 /*
  * Each QUP device that's a parent to PMIC must be listed as a critical device
