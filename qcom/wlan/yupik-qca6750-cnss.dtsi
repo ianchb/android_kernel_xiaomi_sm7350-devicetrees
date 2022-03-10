@@ -62,6 +62,7 @@
 		qcom,wlan-msa-fixed-region = <&wlan_fw_mem>;
 		qcom,cmd_db_name = "smpb7";
 		cnss-daemon-support;
+		use-nv-mac;
 		dma-coherent;
 		memory-region = <&icnss2_iommu_region_partition>;
 		qcom,fw-prefix;
