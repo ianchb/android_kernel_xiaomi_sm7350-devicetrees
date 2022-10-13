@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+/delete-node/ &xbl_aop_mem;
+/delete-node/ &pil_cdsp_mem;
+
+&reserved_memory {
+	xbl_aop_mem: xbl_aop_mem@80600000 {
+		no-map;
+		reg = <0x0 0x80600000 0x0 0x260000>;
+	};
+
+	pil_cdsp_mem: cdsp@9c700000 {
+		no-map;
+		reg = <0x0 0x9c700000 0x0 0x1e00000>;
+	};
+};
+
+&pil_adsp_mem {
+	reg = <0x0 0x86700000 0x0 0x4000000>;
+};
