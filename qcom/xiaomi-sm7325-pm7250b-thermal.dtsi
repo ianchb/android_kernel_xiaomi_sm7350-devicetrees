@@ -1,11 +1,81 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
+#include <dt-bindings/iio/qcom,spmi-vadc.h>
+
 &bcl_soc {
 	status = "disabled";
+};
+
+&pm7250b_vadc {
+	led-thermistor@53 {
+		reg = <ADC5_GPIO2_100K_PU>;
+		label = "led_l_therm";
+		qcom,hw-settle-time = <200>;
+		qcom,pre-scaling = <1 1>;
+	};
+};
+
+&pm7250b_2 {
+	pm7250b_led_adc_tm: adc-tm@3400 {
+		compatible = "qcom,spmi-adc-tm5-iio";
+		reg = <0x3400>;
+		#thermal-sensor-cells = <1>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		led-thermistor@0 {
+			reg = <0>;
+			io-channels = <&pm7250b_vadc ADC5_GPIO2_100K_PU>;
+			qcom,ratiometric;
+			qcom,hw-settle-time-us = <200>;
+		};
+	};
 };
 
 &thermal_zones {
 	socd {
 		status = "disabled";
 	};
+
+	pm7250b-bcl-lvl0 {
+		status = "disabled";
+	};
+
+	pm7250b-bcl-lvl1 {
+		status = "disabled";
+	};
+
+	pm7250b-bcl-lvl2 {
+		status = "disabled";
+	};
+
+	led_l_therm {
+		polling-delay-passive = <100>;
+		polling-delay = <0>;
+		thermal-governor = "user_space";
+		thermal-sensors = <&pm7250b_led_adc_tm 0>;
+
+		trips {
+			active-config0 {
+				temperature = <125000>;
+				hysteresis = <1000>;
+				type = "passive";
+			};
+		};
+	};
+};
+
+&b_bcl_lvl0 {
+	temperature = <90000>;
+	hysteresis = <1000>;
+};
+
+&b_bcl_lvl1 {
+	temperature = <90000>;
+	hysteresis = <1000>;
+};
+
+&b_bcl_lvl2 {
+	temperature = <90000>;
+	hysteresis = <1000>;
 };
