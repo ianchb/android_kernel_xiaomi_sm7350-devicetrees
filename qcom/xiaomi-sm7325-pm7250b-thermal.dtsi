@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+&bcl_soc {
+	status = "disabled";
+};
+
+&thermal_zones {
+	socd {
+		status = "disabled";
+	};
+};
