@@ -356,7 +356,7 @@
 
 		#thermal-sensor-cells = <0>;
 
-		regulators {
+		PM8008J: regulators {
 			L1J: pm8008j_l1: ldo1 {
 				regulator-name = "pm8008j_l1";
 				regulator-min-microvolt = <952000>;
