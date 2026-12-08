@@ -33,6 +33,7 @@
 
 		/* Video Firmware ELF image name */
 		vidc,firmware-name = "vpu20_2v";
+		memory-region = <&pil_video_mem>;
 
 		/* Bus Interconnects */
 		interconnect-names = "venus-cnoc", "venus-ddr";
