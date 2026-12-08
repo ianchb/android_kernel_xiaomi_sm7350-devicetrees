@@ -50,6 +50,15 @@ properties:
     maximum: 11000
     default: 5000
 
+  xiaomi,custom-effect-vmax-mv:
+    description: |
+      Maximum output voltage for a custom FIFO waveform at full gain, in
+      millivolts. The hardware and power supply limits still apply. Defaults
+      to the node's qcom,vmax-mv setting.
+    $ref: /schemas/types.yaml#/definitions/uint32
+    minimum: 1
+    maximum: 10000
+
   qcom,brake-mode:
     description: |
       Vibration brake mode. See "BRAKE_*" constants in
