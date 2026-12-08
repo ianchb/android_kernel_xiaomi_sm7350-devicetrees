@@ -169,3 +169,8 @@ And public attribution of xiaomi platforms(like K9 and so and)
 		};
 	};
 };
+
+&pm8350b_haptics {
+	xiaomi,haptics-powered-by-bob;
+	xiaomi,legacy-haptics-playback;
+};
