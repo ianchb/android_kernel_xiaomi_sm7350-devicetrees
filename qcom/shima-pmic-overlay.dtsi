@@ -712,7 +712,7 @@
 
 &soc {
 	reboot_reason {
-		compatible = "qcom,reboot-reason";
+		compatible = "xiaomi,renoir-reboot-reason", "qcom,reboot-reason";
 		nvmem-cells = <&restart_reason>;
 		nvmem-cell-names = "restart_reason";
 	};

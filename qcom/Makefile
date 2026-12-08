@@ -417,6 +417,10 @@ lahaina-dtb-$(CONFIG_ARCH_LAHAINA) += \
 	$(call add-overlays, $(LAHAINA_BOARDS),$(LAHAINA_APQ_BASE_DTB))
 lahaina-overlays-dtb-$(CONFIG_ARCH_LAHAINA) += $(NOAPQ_LAHAINA_BOARDS) $(LAHAINA_BASE_DTB) $(LAHAINA_APQ_BASE_DTB) $(LAHAINA_BOARDS)
 
+# Shima is built as part of the Lahaina DDK target.
+lahaina-dtb-$(CONFIG_ARCH_LAHAINA) += $(call add-overlays,renoir-sm7350-overlay.dtbo,shima.dtb)
+lahaina-overlays-dtb-$(CONFIG_ARCH_LAHAINA) += shima.dtb renoir-sm7350-overlay.dtbo
+
 dtb-y += $(lahaina-dtb-y) $(lahaina-overlays-dtb-y)
 
 MONACO_BASE_DTB += monaco.dtb monacop.dtb

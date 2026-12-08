@@ -501,6 +501,7 @@ _platform_map = {
             {"name": "lahaina.dtb"},
             {"name": "lahaina-v2.dtb"},
             {"name": "lahaina-v2.1.dtb"},
+            {"name": "shima.dtb"},
             {
                 "name": "yupikp-iot.dtb",
                 "apq": True,
@@ -541,6 +542,7 @@ _platform_map = {
         ],
         "dtbo_list": [
             # keep sorted
+            {"name": "renoir-sm7350-overlay.dtbo"},
             {"name": "yupik-iot-idp-overlay.dtbo"},
             {"name": "yupik-iot-idp-pm7250b-overlay.dtbo"},
             {"name": "yupik-iot-qrd-overlay.dtbo"},
