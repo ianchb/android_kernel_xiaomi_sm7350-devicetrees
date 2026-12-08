@@ -188,3 +188,8 @@ And public attribution of xiaomi platforms(like K9 and so and)
 	/delete-property/ qcom,rproc-handle;
 	qcom,rproc = <&cdsp_pas>;
 };
+
+&wlan {
+	/* The CNSS auxiliary modules enumerate WLAN devices by this property. */
+	qcom,wlan;
+};
