@@ -253,7 +253,7 @@
 };
 
 &firmware {
-	scm {
+	qcom_scm: scm {
 		compatible = "qcom,scm";
 		qcom,dload-mode = <&tcsr 0x13000>;
 	};
@@ -3820,7 +3820,7 @@
 #include "shima-regulators.dtsi"
 #include "shima-qupv3.dtsi"
 #include "shima-gdsc.dtsi"
-#include "shima-ion.dtsi"
+#include "shima-dma-heaps.dtsi"
 #include "shima-usb.dtsi"
 #include "shima-pcie.dtsi"
 #include "shima-coresight.dtsi"

@@ -25,6 +25,10 @@ properties:
   compatible:
     const: qcom,dma-heaps
 
+  qcom,secure-bitstream-heap:
+    type: boolean
+    description: Create a pageable system heap assigned to the video bitstream VMID.
+
 patternProperties:
   '^qcom,[a-zA-Z]+$':
     type: object

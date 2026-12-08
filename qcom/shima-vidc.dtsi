@@ -45,12 +45,25 @@
 		qcom,bus-range-kbps = <1000 1000
 					1000 15000000>;
 
+		/* Keep the firmware's original IOVA aperture per context bank. */
+		vidc_iova: iommu-region-partition {
+			iommu-addresses = <&vidc_ns_cb 0x0 0x25800000>,
+					  <&vidc_ns_cb 0xe0000000 0x20000000>,
+					  <&vidc_nonpixel_cb 0x0 0x01000000>,
+					  <&vidc_nonpixel_cb 0x25800000 0xda800000>,
+					  <&vidc_bitstream_cb 0x0 0x00500000>,
+					  <&vidc_bitstream_cb 0xe0000000 0x20000000>,
+					  <&vidc_pixel_cb 0x0 0x00500000>,
+					  <&vidc_pixel_cb 0xe0000000 0x20000000>;
+		};
+
 		/* MMUs */
-		non_secure_cb {
+		vidc_ns_cb: non_secure_cb {
 			compatible = "qcom,msm-vidc,context-bank";
 			label = "venus_ns";
 			iommus = <&apps_smmu 0x2900 0x0400>;
-			qcom,iommu-dma-addr-pool = <0x25800000 0xba800000>;
+			memory-region = <&vidc_iova>;
+			qcom,iova-best-fit;
 			qcom,iommu-faults = "non-fatal";
 			qcom,iommu-pagetable = "LLC";
 			buffer-types = <0xfff>;
@@ -58,11 +71,12 @@
 			dma-coherent-hint-cached;
 		};
 
-		secure_non_pixel_cb {
+		vidc_nonpixel_cb: secure_non_pixel_cb {
 			compatible = "qcom,msm-vidc,context-bank";
 			label = "venus_sec_non_pixel";
 			iommus = <&apps_smmu 0x2904 0x0400>;
-			qcom,iommu-dma-addr-pool = <0x01000000 0x24800000>;
+			memory-region = <&vidc_iova>;
+			qcom,iova-best-fit;
 			qcom,iommu-faults = "non-fatal";
 			qcom,iommu-pagetable = "LLC";
 			qcom,iommu-vmid = <0xB>; /* VMID_CP_NON_PIXEL */
@@ -71,11 +85,12 @@
 			qcom,secure-context-bank;
 		};
 
-		secure_bitstream_cb {
+		vidc_bitstream_cb: secure_bitstream_cb {
 			compatible = "qcom,msm-vidc,context-bank";
 			label = "venus_sec_bitstream";
 			iommus = <&apps_smmu 0x2901 0x0404>;
-			qcom,iommu-dma-addr-pool = <0x00500000 0xdfb00000>;
+			memory-region = <&vidc_iova>;
+			qcom,iova-best-fit;
 			qcom,iommu-faults = "non-fatal";
 			qcom,iommu-pagetable = "LLC";
 			qcom,iommu-vmid = <0x9>; /* VMID_CP_BITSTREAM */
@@ -84,11 +99,12 @@
 			qcom,secure-context-bank;
 		};
 
-		secure_pixel_cb {
+		vidc_pixel_cb: secure_pixel_cb {
 			compatible = "qcom,msm-vidc,context-bank";
 			label = "venus_sec_pixel";
 			iommus = <&apps_smmu 0x2903 0x0400>;
-			qcom,iommu-dma-addr-pool = <0x00500000 0xdfb00000>;
+			memory-region = <&vidc_iova>;
+			qcom,iova-best-fit;
 			qcom,iommu-faults = "non-fatal";
 			qcom,iommu-pagetable = "LLC";
 			qcom,iommu-vmid = <0xA>; /* VMID_CP_PIXEL */
