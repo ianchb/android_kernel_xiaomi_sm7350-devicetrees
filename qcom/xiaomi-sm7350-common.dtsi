@@ -30,6 +30,7 @@
 	};
 
 	thermal_message: thermal-message {
+		compatible = "xiaomi,renoir-thermal-message";
 	board-sensor = "VIRTUAL-SENSOR";
 	};
 };
