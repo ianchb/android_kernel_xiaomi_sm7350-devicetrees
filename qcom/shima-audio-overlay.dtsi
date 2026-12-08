@@ -426,8 +426,9 @@
 };
 
 &adsp_loader {
+	qcom,rproc-handle = <&adsp_pas>;
 	nvmem-cells = <&adsp_variant>;
 	nvmem-cell-names = "adsp_variant";
-	adsp-fw-names = "adsp2";
+	adsp-fw-names = "adsp2.mdt";
 	adsp-fw-bit-values = <0x4>;
 };
