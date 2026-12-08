@@ -174,3 +174,17 @@ And public attribution of xiaomi platforms(like K9 and so and)
 	xiaomi,haptics-powered-by-bob;
 	xiaomi,legacy-haptics-playback;
 };
+
+&soc {
+	modem-loader {
+		compatible = "xiaomi,renoir-modem-loader";
+		qcom,rproc = <&pil_modem>;
+	};
+};
+
+&{/soc/qcom,msm-cdsp-loader} {
+	compatible = "xiaomi,renoir-cdsp-loader";
+	/delete-property/ qcom,proc-img-to-load;
+	/delete-property/ qcom,rproc-handle;
+	qcom,rproc = <&cdsp_pas>;
+};
