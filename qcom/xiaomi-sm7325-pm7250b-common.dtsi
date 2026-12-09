@@ -8,6 +8,7 @@
 #include "pm7250b.dtsi"
 #include "yupik-pm7250b-thermal-overlay.dtsi"
 #include "display/display/yupik-sde-display-idp-pm7250b.dtsi"
+#include "wlan/xiaomi-yupik-wpss.dtsi"
 
 / {
 	qcom,pmic-id = <0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x2e>;

@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+&soc {
+	qcom,wcn6750 {
+		qcom,disable-wpss-restart-level-notifier;
+	};
+};

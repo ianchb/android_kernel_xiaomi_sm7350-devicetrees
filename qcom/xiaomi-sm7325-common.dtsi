@@ -9,6 +9,7 @@
 #include "pm7325b.dtsi"
 #include "yupik-thermal-overlay.dtsi"
 #include "display/display/yupik-sde-display-idp.dtsi"
+#include "wlan/xiaomi-yupik-wpss.dtsi"
 
 &soc {
 	gpio_keys {

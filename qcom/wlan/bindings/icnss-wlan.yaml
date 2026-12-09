@@ -86,6 +86,11 @@ properties:
    qcom,smp2p_map_wlan_1_in:
      description: Represents the in smp2p to wlan driver from modem.
 
+   qcom,disable-wpss-restart-level-notifier:
+     type: boolean
+     description: Skip translating WPSS remoteproc recovery settings into M3
+       restart-level notifications for platforms that do not use that protocol.
+
    pin-ctrl-support:
      description: Represents pin_ctrl support is present or not.
 
