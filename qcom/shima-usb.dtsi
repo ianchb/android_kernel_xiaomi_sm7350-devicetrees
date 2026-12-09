@@ -9,7 +9,6 @@
 
 		iommus = <&apps_smmu 0xa0 0x0>;
 		qcom,iommu-dma = "atomic";
-		qcom,iommu-dma-addr-pool = <0x90000000 0x60000000>;
 		dma-coherent;
 		#address-cells = <1>;
 		#size-cells = <1>;
@@ -58,9 +57,12 @@
 
 		qcom,usb-charger = <&battery_charger>;
 
-		dwc3@a600000 {
+		dwc3_0: dwc3@a600000 {
 			compatible = "snps,dwc3";
 			reg = <0xa600000 0xd93c>;
+			iommus = <&apps_smmu 0xa0 0x0>;
+			qcom,iommu-dma = "atomic";
+			memory-region = <&dwc3_mem_region_0>;
 			interrupts = <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH>;
 			usb-phy = <&usb2_phy0>, <&usb_qmp_dp_phy>;
 			linux,sysdev_is_parent;
@@ -82,6 +84,11 @@
 				remote-endpoint = <&usb_port0_connector>;
 			};
 		};
+	};
+
+	dwc3_mem_region_0: dwc3_mem_region0 {
+		iommu-addresses = <&dwc3_0 0x0 0x0 0x0 0x90000000>,
+					<&dwc3_0 0x0 0xf0000000 0xffffffff 0x10000000>;
 	};
 
 	/* Primary USB port related High Speed PHY */
