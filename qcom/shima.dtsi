@@ -814,7 +814,7 @@
 		};
 
 		pil@94c {
-			compatible = "qcom,msm-imem-pil";
+			compatible = "qcom,pil-reloc-info", "qcom,msm-imem-pil";
 			reg = <0x94c 0xc8>;
 		};
 
