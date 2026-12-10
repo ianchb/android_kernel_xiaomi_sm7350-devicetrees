@@ -10,23 +10,9 @@
 };
 
 &sde_dsi {
-	clocks = <&mdss_dsi_phy0 BYTECLK_MUX_0_CLK>,
-		 <&mdss_dsi_phy0 PCLK_MUX_0_CLK>,
-		 <&mdss_dsi_phy0 CPHY_BYTECLK_SRC_0_CLK>,
-		 <&mdss_dsi_phy0 CPHY_PCLK_SRC_0_CLK>,
-		 <&mdss_dsi_phy0 BYTECLK_SRC_0_CLK>,
-		 <&mdss_dsi_phy0 PCLK_SRC_0_CLK>,
-		 <&mdss_dsi_phy0 SHADOW_BYTECLK_SRC_0_CLK>,
-		 <&mdss_dsi_phy0 SHADOW_PCLK_SRC_0_CLK>,
-		 <&mdss_dsi_phy1 BYTECLK_MUX_1_CLK>,
-		 <&mdss_dsi_phy1 PCLK_MUX_1_CLK>,
-		 <&mdss_dsi_phy1 CPHY_BYTECLK_SRC_1_CLK>,
-		 <&mdss_dsi_phy1 CPHY_PCLK_SRC_1_CLK>,
-		 <&mdss_dsi_phy1 BYTECLK_SRC_1_CLK>,
-		 <&mdss_dsi_phy1 PCLK_SRC_1_CLK>,
-		 <&mdss_dsi_phy1 SHADOW_BYTECLK_SRC_1_CLK>,
-		 <&mdss_dsi_phy1 SHADOW_PCLK_SRC_1_CLK>,
-		/*
+
+
+	/*
 		 * Currently the dsi clock handles are under the dsi
 		 * controller DT node. As soon as the controller probe
 		 * finishes, the dispcc sync state can get called before
@@ -40,16 +26,13 @@
 		 * MDP clock nodes, no actual vote shall be added and this
 		 * change is done just to satisfy sync state requirements.
 		 */
-		 <&dispcc DISP_CC_MDSS_MDP_CLK>;
-	clock-names = "mux_byte_clk0", "mux_pixel_clk0",
-			"cphy_byte_clk0", "cphy_pixel_clk0",
-			"src_byte_clk0", "src_pixel_clk0",
-			"shadow_byte_clk0", "shadow_pixel_clk0",
-			"mux_byte_clk1", "mux_pixel_clk1",
-			"cphy_byte_clk1", "cphy_pixel_clk1",
-			"src_byte_clk1", "src_pixel_clk1",
-			"shadow_byte_clk1", "shadow_pixel_clk1",
-			"mdp_core_clk";
+	clocks = <&mdss_dsi_phy0 0>,
+		<&mdss_dsi_phy0 1>,
+		<&mdss_dsi_phy1 2>,
+		<&mdss_dsi_phy1 3>,
+		<&dispcc DISP_CC_MDSS_MDP_CLK>;
+	clock-names = "pll_byte_clk0", "pll_dsi_clk0",
+		"pll_byte_clk1", "pll_dsi_clk1", "mdp_core_clk";
 
 	pinctrl-names = "panel_active", "panel_suspend";
 	pinctrl-0 = <&sde_dsi_active &sde_te_active>;
@@ -65,15 +48,9 @@
 };
 
 &sde_dsi1 {
-	clocks = <&mdss_dsi_phy0 BYTECLK_MUX_0_CLK>,
-		 <&mdss_dsi_phy0 PCLK_MUX_0_CLK>,
-		 <&mdss_dsi_phy0 CPHY_BYTECLK_SRC_0_CLK>,
-		 <&mdss_dsi_phy0 CPHY_PCLK_SRC_0_CLK>,
-		 <&mdss_dsi_phy1 BYTECLK_MUX_1_CLK>,
-		 <&mdss_dsi_phy1 PCLK_MUX_1_CLK>,
-		 <&mdss_dsi_phy1 CPHY_BYTECLK_SRC_1_CLK>,
-		 <&mdss_dsi_phy1 CPHY_PCLK_SRC_1_CLK>,
-		/*
+
+
+	/*
 		 * Currently the dsi clock handles are under the dsi
 		 * controller DT node. As soon as the controller probe
 		 * finishes, the dispcc sync state can get called before
@@ -87,12 +64,13 @@
 		 * MDP clock nodes, no actual vote shall be added and this
 		 * change is done just to satisfy sync state requirements.
 		 */
-		 <&dispcc DISP_CC_MDSS_MDP_CLK>;
-	clock-names = "mux_byte_clk0", "mux_pixel_clk0",
-			"cphy_byte_clk0", "cphy_pixel_clk0",
-			"mux_byte_clk1", "mux_pixel_clk1",
-			"cphy_byte_clk1", "cphy_pixel_clk1",
-			"mdp_core_clk";
+	clocks = <&mdss_dsi_phy0 0>,
+		<&mdss_dsi_phy0 1>,
+		<&mdss_dsi_phy1 2>,
+		<&mdss_dsi_phy1 3>,
+		<&dispcc DISP_CC_MDSS_MDP_CLK>;
+	clock-names = "pll_byte_clk0", "pll_dsi_clk0",
+		"pll_byte_clk1", "pll_dsi_clk1", "mdp_core_clk";
 
 	pinctrl-names = "panel_active", "panel_suspend";
 	pinctrl-0 = <&sde_dsi1_active &sde_te1_active>;

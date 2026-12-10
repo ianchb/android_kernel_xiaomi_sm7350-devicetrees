@@ -1,5 +1,4 @@
 #include "shima-sde-common.dtsi"
-#include <dt-bindings/clock/mdss-5nm-pll-clk.h>
 
 &soc {
 	disp_rdump_memory: disp_rdump_region@e1000000 {
@@ -51,18 +50,20 @@
 		interrupts = <12 0>;
 
 		#clock-cells = <1>;
-		clocks =  <&dispcc DISP_CC_MDSS_DP_AUX_CLK>,
+		clocks = <&dispcc DISP_CC_MDSS_DP_AUX_CLK>,
 			<&rpmhcc RPMH_CXO_CLK>,
 			<&gcc GCC_USB3_PRIM_PHY_PIPE_CLK>,
 			<&dispcc DISP_CC_MDSS_DP_LINK_CLK>,
+			<&sde_dp 0>,
+			<&dispcc DISP_CC_MDSS_DP_LINK_CLK_SRC>,
 			<&dispcc DISP_CC_MDSS_DP_LINK_INTF_CLK>,
 			<&dispcc DISP_CC_MDSS_DP_PIXEL_CLK_SRC>,
-			<&sde_dp DP_PHY_PLL_VCO_DIV_CLK>,
+			<&sde_dp 1>,
 			<&dispcc DISP_CC_MDSS_DP_PIXEL1_CLK_SRC>,
 			<&dispcc DISP_CC_MDSS_DP_PIXEL_CLK>,
 			<&dispcc DISP_CC_MDSS_DP_PIXEL1_CLK>;
-		clock-names = "core_aux_clk", "core_usb_ref_clk_src",
-			"core_usb_pipe_clk", "link_clk", "link_iface_clk",
+		clock-names = "core_aux_clk", "rpmh_cxo_clk", "core_usb_ref_clk_src",
+			"link_clk", "link_parent", "link_clk_src", "link_iface_clk",
 			"pixel_clk_rcg", "pixel_parent", "pixel1_clk_rcg",
 			"strm0_pixel_clk", "strm1_pixel_clk";
 
@@ -173,7 +174,7 @@
 	smmu_sde_unsec: qcom,smmu_sde_unsec_cb {
 		compatible = "qcom,smmu_sde_unsec";
 		iommus = <&apps_smmu 0x800 0x402>;
-		qcom,iommu-dma-addr-pool = <0x00020000 0xfffe0000>;
+		memory-region = <&sde_unsec_iova>;
 		qcom,iommu-faults = "non-fatal";
 		qcom,iommu-earlymap; /* for cont-splash */
 		dma-coherent-hint-cached;
@@ -183,7 +184,7 @@
 		compatible = "qcom,smmu_sde_sec";
 		iommus = <&apps_smmu 0x801 0x0>,
 			<&apps_smmu 0xC01 0x0>;
-		qcom,iommu-dma-addr-pool = <0x00020000 0xfffe0000>;
+		memory-region = <&sde_sec_iova>;
 		qcom,iommu-faults = "non-fatal";
 		qcom,iommu-vmid = <0xa>;
 	};
@@ -242,6 +243,7 @@
 };
 
 &mdss_dsi_phy0 {
+	gdsc-supply = <&disp_cc_mdss_core_gdsc>;
 	vdda-0p9-supply = <&L10C>;
 	qcom,dsi-pll-ssc-en;
 	qcom,dsi-pll-ssc-mode = "down-spread";
@@ -249,7 +251,18 @@
 };
 
 &mdss_dsi_phy1 {
+	gdsc-supply = <&disp_cc_mdss_core_gdsc>;
 	vdda-0p9-supply = <&L10C>;
 	qcom,dsi-pll-ssc-en;
 	qcom,dsi-pll-ssc-mode = "down-spread";
+};
+
+&reserved_memory {
+	sde_unsec_iova: sde-unsec-iova {
+		iommu-addresses = <&smmu_sde_unsec 0 0x20000>;
+	};
+
+	sde_sec_iova: sde-sec-iova {
+		iommu-addresses = <&smmu_sde_sec 0 0x20000>;
+	};
 };

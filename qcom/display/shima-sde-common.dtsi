@@ -150,10 +150,10 @@
 		qcom,sde-vbif-memtype-0 = <3 3 3 3 3 3 3 3>;
 		qcom,sde-vbif-memtype-1 = <3 3 3 3 3 3>;
 
-		qcom,sde-vbif-qos-rt-remap = <3 3 4 4 5 5 6 6>;
-		qcom,sde-vbif-qos-nrt-remap = <3 3 3 3 3 3 3 3>;
-		qcom,sde-vbif-qos-cwb-remap = <3 3 4 4 5 5 6 6>;
-		qcom,sde-vbif-qos-lutdma-remap = <3 3 3 3 4 4 4 4>;
+		qcom,sde-vbif-qos-rt-remap = <3 3 4 4 5 5 6 6 3 3 4 4 5 5 6 6>;
+		qcom,sde-vbif-qos-nrt-remap = <3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3>;
+		qcom,sde-vbif-qos-cwb-remap = <3 3 4 4 5 5 6 6 3 3 4 4 5 5 6 6>;
+		qcom,sde-vbif-qos-lutdma-remap = <3 3 3 3 4 4 4 4 3 3 3 3 4 4 4 4>;
 
 		/* macrotile & macrotile-qseed has the same configs */
 		qcom,sde-danger-lut = <0x0000ffff 0x0000ffff 0x00000000
@@ -207,6 +207,7 @@
 
 		qcom,sde-sspp-dma-blocks {
 			dgm@0 {
+				cell-index = <0>;
 				qcom,sde-dma-igc = <0x400 0x00050000>;
 				qcom,sde-dma-gc = <0x600 0x00050000>;
 				qcom,sde-dma-inverse-pma;
@@ -214,6 +215,7 @@
 			};
 
 			dgm@1 {
+				cell-index = <1>;
 				qcom,sde-dma-igc = <0x1400 0x00050000>;
 				qcom,sde-dma-gc = <0x600 0x00050000>;
 				qcom,sde-dma-inverse-pma;
