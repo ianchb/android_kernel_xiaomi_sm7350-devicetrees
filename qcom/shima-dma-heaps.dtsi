@@ -10,6 +10,8 @@
 		compatible = "qcom,dma-heaps";
 		depends-on-supply = <&qcom_scm>;
 		qcom,secure-bitstream-heap;
+		qcom,secure-camera-heap;
+		qcom,secure-touch-heap;
 
 		qcom,secure_cdsp {
 			qcom,dma-heap-name = "qcom,secure-cdsp";
@@ -20,7 +22,8 @@
 
 		qcom,secure_display {
 			qcom,dma-heap-name = "qcom,secure-display";
-			qcom,dma-heap-type = <HEAP_TYPE_CMA>;
+			qcom,dma-heap-type = <HEAP_TYPE_SECURE_CMA>;
+			qcom,token = <0x02000000>; /* CP_SEC_DISPLAY */
 			memory-region = <&secure_display_memory>;
 		};
 

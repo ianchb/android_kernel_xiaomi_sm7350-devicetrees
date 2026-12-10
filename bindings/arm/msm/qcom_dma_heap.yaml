@@ -29,8 +29,16 @@ properties:
     type: boolean
     description: Create a pageable system heap assigned to the video bitstream VMID.
 
+  qcom,secure-camera-heap:
+    type: boolean
+    description: Create a pageable system heap assigned to the protected camera VMID.
+
+  qcom,secure-touch-heap:
+    type: boolean
+    description: Create a pageable system heap assigned to the protected touch VMID.
+
 patternProperties:
-  '^qcom,[a-zA-Z]+$':
+  '^qcom,(?!.*-heap$)[a-zA-Z][a-zA-Z0-9_-]*$':
     type: object
     properties:
       qcom,dma-heap-name:
@@ -40,10 +48,7 @@ patternProperties:
 
       qcom,dma-heap-type:
         $ref: '/schemas/types.yaml#/definitions/uint32'
-        enum:
-          - HEAP_TYPE_SECURE_CARVEOUT
-          - HEAP_TYPE_CARVEOUT
-          - HEAP_TYPE_CMA
+        enum: [0, 1, 2, 3, 4, 5]
         description: |
           The heap type to use for this heap.
 
@@ -80,6 +85,15 @@ patternProperties:
     required:
       - qcom,dma-heap-name
       - qcom,dma-heap-type
+    allOf:
+      - if:
+          properties:
+            qcom,dma-heap-type:
+              const: 5
+        then:
+          required:
+            - qcom,token
+            - memory-region
 
 required:
   - compatible
