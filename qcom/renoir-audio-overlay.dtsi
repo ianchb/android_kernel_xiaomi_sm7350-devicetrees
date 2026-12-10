@@ -105,6 +105,8 @@
 };
 
 &wcd938x_codec {
+	qcom,swr-tx-port-params =
+		<0 5 1 1  0 2 1 1  1 1 1 1  1 1 1 1>;
 	qcom,cdc-micbias1-mv = <2750>;
 	qcom,cdc-micbias2-mv = <2750>;
 	qcom,cdc-micbias3-mv = <2750>;
