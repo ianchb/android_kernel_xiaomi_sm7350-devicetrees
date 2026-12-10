@@ -7,9 +7,6 @@
 		reg = <0xa600000 0x100000>;
 		reg-names = "core_base";
 
-		iommus = <&apps_smmu 0xa0 0x0>;
-		qcom,iommu-dma = "atomic";
-		dma-coherent;
 		#address-cells = <1>;
 		#size-cells = <1>;
 		ranges;
@@ -55,6 +52,15 @@
 				<&aggre1_noc MASTER_USB3_0 &config_noc SLAVE_IPA_CFG>,
 				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_USB3_0>;
 
+		qcom,interconnect-values-nom =
+			<1000000 1250000>,
+			<0 2400>,
+			<0 40000>;
+		qcom,interconnect-values-svs =
+			<240000 700000>,
+			<0 2400>,
+			<0 40000>;
+
 		qcom,usb-charger = <&battery_charger>;
 
 		dwc3_0: dwc3@a600000 {
@@ -63,6 +69,7 @@
 			iommus = <&apps_smmu 0xa0 0x0>;
 			qcom,iommu-dma = "atomic";
 			memory-region = <&dwc3_mem_region_0>;
+			dma-coherent;
 			interrupts = <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH>;
 			usb-phy = <&usb2_phy0>, <&usb_qmp_dp_phy>;
 			linux,sysdev_is_parent;
@@ -87,8 +94,8 @@
 	};
 
 	dwc3_mem_region_0: dwc3_mem_region0 {
-		iommu-addresses = <&dwc3_0 0x0 0x0 0x0 0x90000000>,
-					<&dwc3_0 0x0 0xf0000000 0xffffffff 0x10000000>;
+		iommu-addresses = <&dwc3_0 0x0 0x90000000>,
+					<&dwc3_0 0xf0000000 0x10000000>;
 	};
 
 	/* Primary USB port related High Speed PHY */
