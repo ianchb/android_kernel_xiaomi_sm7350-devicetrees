@@ -3739,7 +3739,7 @@
 
 	ipa_hw: qcom,ipa@1e00000 {
 		compatible = "qcom,ipa";
-		mboxes = <&qmp_aop 0>;
+		qcom,qmp = <&aoss_qmp>;
 		reg =
 			<0x1e00000 0x84000>,
 			<0x1e04000 0x23000>;
@@ -3748,6 +3748,9 @@
 			<0 654 IRQ_TYPE_LEVEL_HIGH>,
 			<0 432 IRQ_TYPE_LEVEL_HIGH>;
 		interrupt-names = "ipa-irq", "gsi-irq";
+		firmware-names = "ipa_fws";
+		pas-ids = <15>;
+		memory-regions = <&pil_ipa_gsi_mem>;
 		qcom,ipa-hw-ver = <19>; /* IPA core version = IPAv4.9 */
 		qcom,ipa-hw-mode = <0>;
 		qcom,platform-type = <1>; /* MSM platform */
@@ -3756,8 +3759,8 @@
 		qcom,modem-cfg-emb-pipe-flt;
 		qcom,ipa-wdi3-over-gsi;
 		qcom,arm-smmu;
+		qcom,max_num_smmu_cb = <4>;
 		qcom,smmu-fast-map;
-		qcom,use-64-bit-dma-mask;
 		qcom,ipa-endp-delay-wa;
 		qcom,lan-rx-napi;
 		qcom,tx-napi;
@@ -3804,6 +3807,19 @@
 		qcom,throughput-threshold = <600 2500 5000>;
 		qcom,scaling-exceptions = <>;
 
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		ipa_smmu_ap_partition: ipa_smmu_ap_partition {
+			iommu-addresses = <&ipa_smmu_ap 0x0 0x20000000>,
+				<&ipa_smmu_ap 0x40000000 0xc0000000>;
+		};
+
+		ipa_smmu_uc_partition: ipa_smmu_uc_partition {
+			iommu-addresses = <&ipa_smmu_uc 0x0 0x20000000>,
+				<&ipa_smmu_uc 0x40000000 0xc0000000>;
+		};
+
 		/* smp2p information */
 		qcom,smp2p_map_ipa_1_out {
 			compatible = "qcom,smp2p-map-ipa-1-out";
@@ -3820,12 +3836,13 @@
 		ipa_smmu_ap: ipa_smmu_ap {
 			compatible = "qcom,ipa-smmu-ap-cb";
 			iommus = <&apps_smmu 0x480 0x0>;
-			qcom,iommu-dma-addr-pool = <0x20000000 0x20000000>;
+			qcom,ipa-dma-addr-pool = <0x20000000 0x20000000>;
+			memory-region = <&ipa_smmu_ap_partition>;
 			qcom,additional-mapping =
 				/* modem tables in IMEM */
 				<0x146A8000 0x146A8000 0x2000>;
 			dma-coherent;
-			qcom,iommu-dma = "fastmap";
+			qcom,iommu-dma = "atomic";
 			qcom,ipa-q6-smem-size = <36864>;
 		};
 
@@ -3839,7 +3856,8 @@
 		ipa_smmu_uc: ipa_smmu_uc {
 			compatible = "qcom,ipa-smmu-uc-cb";
 			iommus = <&apps_smmu 0x482 0x0>;
-			qcom,iommu-dma-addr-pool = <0x20000000 0x20000000>;
+			qcom,ipa-dma-addr-pool = <0x20000000 0x20000000>;
+			memory-region = <&ipa_smmu_uc_partition>;
 			qcom,iommu-dma = "atomic";
 		};
 
