@@ -1901,9 +1901,15 @@
 
 		qcom,ucsi {
 			compatible = "qcom,ucsi-glink";
-			port {
-				usb_port0_connector: endpoint {
-					remote-endpoint = <&usb_port0>;
+			connector {
+				compatible = "usb-c-connector";
+				power-role = "dual";
+				data-role = "dual";
+
+				port {
+					usb_port0_connector: endpoint {
+						remote-endpoint = <&usb_port0>;
+					};
 				};
 			};
 		};
