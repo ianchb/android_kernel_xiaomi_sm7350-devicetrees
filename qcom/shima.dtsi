@@ -3520,6 +3520,7 @@
 		pinctrl-0 = <&cnss_wlan_en_active>;
 		pinctrl-1 = <&cnss_wlan_en_sleep>;
 		qcom,wlan-rc-num = <0>;
+		qcom,qmp = <&aoss_qmp>;
 		qcom,wlan-ramdump-dynamic = <0x420000>;
 		qcom,wlan-cbc-enabled;
 		/* RPMH_PDC_WLAN_RF_TCS<6>_CMD<0> offset */
@@ -3873,23 +3874,29 @@
 #include "shima-thermal.dtsi"
 
 &pcie0_rp {
-	#address-cells = <5>;
-	#size-cells = <0>;
+	#address-cells = <3>;
+	#size-cells = <2>;
 
 	cnss_pci: cnss_pci {
 		reg = <0 0 0 0 0>;
 		qcom,iommu-group = <&cnss_pci_iommu_group>;
-		memory-region = <&cnss_wlan_mem>;
+		memory-region = <&cnss_wlan_mem>, <&cnss_pci0_iova>;
 
 		#address-cells = <1>;
 		#size-cells = <1>;
 
 		cnss_pci_iommu_group: cnss_pci_iommu_group {
-			qcom,iommu-dma-addr-pool = <0xa0000000 0x10000000>;
+			qcom,iommu-msi-size = <0x1000>;
+			qcom,iommu-geometry = <0xa0000000 0x10010000>;
 			qcom,iommu-dma = "fastmap";
 			qcom,iommu-pagetable = "coherent";
 			qcom,iommu-faults = "stall-disable", "HUPCF", "no-CFRE",
 					    "non-fatal";
+		};
+
+		cnss_pci0_iova: cnss_pci0_iommu_region_partition {
+			iommu-addresses = <&cnss_pci 0 0 0 0 0xa0000000>,
+					  <&cnss_pci 0 0 0xb0000000 0 0x50000000>;
 		};
 	};
 };
