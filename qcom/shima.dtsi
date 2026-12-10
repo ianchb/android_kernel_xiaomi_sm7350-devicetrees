@@ -41,6 +41,8 @@
 
 	aliases {
 			ufshc1 = &ufshc_mem; /* Embedded UFS Slot */
+			mmc0 = &sdhc_1;
+			mmc1 = &sdhc_2;
 			sdhc0 = &sdhc_1; /*SDC1 eMMC slot*/
 			sdhc1 = &sdhc_2; /* SDC2 SD card slot */
 			swr0 = &swr0;
@@ -748,6 +750,7 @@
 	qcom-mem-buf {
 		compatible = "qcom,mem-buf";
 		qcom,mem-buf-capabilities = "supplier";
+		qcom,vmid = <3>; /* HLOS */
 	};
 
 	qcom,memshare {
@@ -1246,6 +1249,7 @@
 
 	qcom,smp2p_sleepstate {
 		compatible = "qcom,smp2p-sleepstate";
+		label = "soc:qcom,smp2p_sleepstate";
 		qcom,smem-states = <&sleepstate_smp2p_out 0>;
 		interrupt-parent = <&sleepstate_smp2p_in>;
 		interrupts = <0 0>;
@@ -1459,6 +1463,8 @@
 
 	ufshc_mem: ufshc@1d84000 {
 		compatible = "qcom,ufshc";
+		qcom,max-cpus = <8>;
+		qcom,cluster-mask = <0x0f 0x70 0x80>;
 		reg = <0x1d84000 0x3000>,
 		      <0x1d88000 0x11000>;
 		reg-names = "ufs_mem", "ice";
@@ -1600,7 +1606,7 @@
 		compatible = "qcom,sdhci-msm-v5";
 		reg = <0x007C4000 0x1000>, <0x007C5000 0x1000>,
 		      <0x007c8000 0x8000>, <0x7d0000 0x9000>;
-		reg-names = "hc_mem", "cqhci_mem", "cqhci_ice",
+		reg-names = "hc_mem", "cqhci", "cqhci_ice",
 			    "cqhci_ice_hwkm";
 
 		iommus = <&apps_smmu 0xc0 0x0>;
@@ -1613,8 +1619,8 @@
 
 		clocks = <&gcc GCC_SDCC1_APPS_CLK>,
 			<&gcc GCC_SDCC1_AHB_CLK>,
-			<&gcc GCC_SDCC1_ICE_CORE_CLK>;
-		clock-names = "core", "iface", "ice_core";
+			<&gcc GCC_SDCC1_ICE_CORE_CLK>, <&xo_board>;
+		clock-names = "core", "iface", "ice_core", "xo";
 
 		qcom,ice-clk-rates = <300000000 100000000>;
 
@@ -1687,8 +1693,11 @@
 				<GIC_SPI 223 IRQ_TYPE_LEVEL_HIGH>;
 		interrupt-names = "hc_irq", "pwr_irq";
 
-		clocks = <&gcc GCC_SDCC2_APPS_CLK>, <&gcc GCC_SDCC2_AHB_CLK>;
-		clock-names = "core", "iface";
+		clocks = <&gcc GCC_SDCC2_APPS_CLK>, <&gcc GCC_SDCC2_AHB_CLK>, <&xo_board>;
+		clock-names = "core", "iface", "xo";
+
+		resets = <&gcc GCC_SDCC2_BCR>;
+		reset-names = "core_reset";
 
 		bus-width = <4>;
 
@@ -1973,8 +1982,12 @@
 		      <0x9600000 0x58000>;
 		reg-names = "llcc0_base", "llcc1_base", "llcc_broadcast_base";
 		cap-based-alloc-and-pwr-collapse;
-		clocks = <&aopcc QDSS_CLK>;
-		clock-names = "qdss_clk";
+
+		llcc-perfmon {
+			compatible = "qcom,llcc-perfmon";
+			clocks = <&aoss_qmp>;
+			clock-names = "qdss_clk";
+		};
 	};
 
 	clk_virt: interconnect {

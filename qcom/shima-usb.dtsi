@@ -93,11 +93,6 @@
 		};
 	};
 
-	dwc3_mem_region_0: dwc3_mem_region0 {
-		iommu-addresses = <&dwc3_0 0x0 0x90000000>,
-					<&dwc3_0 0xf0000000 0x10000000>;
-	};
-
 	/* Primary USB port related High Speed PHY */
 	usb2_phy0: hsphy@88e3000 {
 		compatible = "qcom,usb-hsphy-snps-femto";
@@ -333,5 +328,12 @@
 		qcom,iommu-dma = "disabled";
 		qcom,usb-audio-stream-id = <0xf>;
 		qcom,usb-audio-intr-num = <2>;
+	};
+};
+
+&reserved_memory {
+	dwc3_mem_region_0: dwc3_mem_region_0 {
+		iommu-addresses = <&dwc3_0 0 0x90000000>,
+				  <&dwc3_0 0xf0000000 0x10000000>;
 	};
 };
