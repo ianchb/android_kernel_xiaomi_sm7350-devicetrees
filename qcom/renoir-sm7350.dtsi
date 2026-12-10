@@ -8,11 +8,54 @@ And public attribution of xiaomi platforms(like K9 and so and)
 #include "renoir-audio-overlay.dtsi"
 #include "camera/renoir-sm7350-camera-sensor.dtsi"
 
+/* GENI bandwidth in kB/s for the 1 MHz I2C and SPI engines on QUP0. */
+&qupv3_0 {
+	qcom,geni-to-core-vote = <1 51000>;
+	qcom,cpu-to-geni-vote = <1 140000>;
+	qcom,geni-to-ddr-vote = <1000 76800>;
+};
+
+&qupv3_se9_i2c {
+	qcom,vote-index = <0 0 0>;
+};
+
+&qupv3_se14_spi {
+	qcom,vote-index = <1 1 1>;
+};
+
+/* QUP1 runs the Renoir I2C engines at 400 kHz. */
+&qupv3_1 {
+	qcom,geni-to-core-vote = <1>;
+	qcom,cpu-to-geni-vote = <1>;
+	qcom,geni-to-ddr-vote = <400>;
+};
+
+&qupv3_se5_i2c {
+	qcom,vote-index = <0 0 0>;
+};
+
+/* Renoir uses UFS for internal storage and SDCC2 for the card slot. */
+&sdhc_1 {
+	status = "disabled";
+};
+
+/* The IDP Sharp panels use PWM backlights. All Renoir K9 panels use DCS. */
+&dsi_sharp_qhd_plus_dsc_cmd {
+	status = "disabled";
+	/delete-property/ pwms;
+};
+
+&dsi_sharp_qhd_plus_dsc_video {
+	status = "disabled";
+	/delete-property/ pwms;
+};
+
 &battery_charger {
 	compatible = "xiaomi,renoir-battery-charger", "qcom,battery-charger";
 };
 
 &qupv3_se1_i2c {
+	qcom,vote-index = <0 0 0>;
 	status = "ok";
 	tfa98xx_1@34 {
 		compatible = "tfa,tfa98xx";
@@ -43,6 +86,7 @@ And public attribution of xiaomi platforms(like K9 and so and)
 };
 
 &qupv3_se10_spi {
+	qcom,vote-index = <1 1 1>;
 	status = "ok";
 	qcom,rt;
 	xiaomi_k9_touch@0{
