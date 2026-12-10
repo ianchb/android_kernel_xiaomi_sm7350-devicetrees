@@ -1,5 +1,27 @@
 #include <dt-bindings/interconnect/qcom,shima.h>
 
+&reserved_memory {
+	qup0_se_iova: qup0-se-iova {
+		iommu-addresses = <&qupv3_0 0 0x40000000>,
+				  <&qupv3_0 0x50000000 0xb0000000>;
+	};
+
+	qup0_gpi_iova: qup0-gpi-iova {
+		iommu-addresses = <&gpi_dma0 0 0x100000>,
+				  <&gpi_dma0 0x200000 0xffe00000>;
+	};
+
+	qup1_se_iova: qup1-se-iova {
+		iommu-addresses = <&qupv3_1 0 0x40000000>,
+				  <&qupv3_1 0x50000000 0xb0000000>;
+	};
+
+	qup1_gpi_iova: qup1-gpi-iova {
+		iommu-addresses = <&gpi_dma1 0 0x100000>,
+				  <&gpi_dma1 0x200000 0xffe00000>;
+	};
+};
+
 &soc {
 	/* QUPv3 SE Instances
 	 * Qup1 0: SE 0
@@ -29,7 +51,7 @@
 			<MASTER_QUP_CORE_0 SLAVE_QUP_CORE_0>,
 			<MASTER_QUP_0 SLAVE_EBI1>;
 		iommus = <&apps_smmu 0x4c3 0x0>;
-		qcom,iommu-dma-addr-pool = <0x40000000 0x10000000>;
+		memory-region = <&qup0_se_iova>;
 		qcom,iommu-geometry = <0x40000000 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 	};
@@ -57,7 +79,7 @@
 		qcom,static-gpii-mask = <0x1>;
 		qcom,gpii-mask = <0x7e>;
 		qcom,ev-factor = <2>;
-		qcom,iommu-dma-addr-pool = <0x100000 0x100000>;
+		memory-region = <&qup0_gpi_iova>;
 		qcom,gpi-ee-offset = <0x10000>;
 		qcom,le-vm;
 		status = "ok";
@@ -77,6 +99,10 @@
 		pinctrl-0 = <&qupv3_se13_2uart_active>;
 		pinctrl-1 = <&qupv3_se13_2uart_sleep>;
 		qcom,wrapper-core = <&qupv3_0>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+				<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
 		status = "ok";
 	};
 
@@ -97,6 +123,10 @@
 			<&gpi_dma0 1 0 3 64 0>;
 		dma-names = "tx", "rx";
 		qcom,wrapper-core = <&qupv3_0>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+				<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -119,6 +149,10 @@
 		dma-names = "tx", "rx";
 		spi-max-frequency = <50000000>;
 		qcom,wrapper-core = <&qupv3_0>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+				<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -139,6 +173,10 @@
 			<&gpi_dma0 1 1 3 64 0>;
 		dma-names = "tx", "rx";
 		qcom,wrapper-core = <&qupv3_0>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+				<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -161,6 +199,10 @@
 		dma-names = "tx", "rx";
 		spi-max-frequency = <50000000>;
 		qcom,wrapper-core = <&qupv3_0>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+				<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -181,6 +223,10 @@
 			<&gpi_dma0 1 2 3 64 2>;
 		dma-names = "tx", "rx";
 		qcom,wrapper-core = <&qupv3_0>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+				<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -203,6 +249,10 @@
 		dma-names = "tx", "rx";
 		spi-max-frequency = <50000000>;
 		qcom,wrapper-core = <&qupv3_0>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+				<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -223,6 +273,10 @@
 			<&gpi_dma0 1 3 3 64 0>;
 		dma-names = "tx", "rx";
 		qcom,wrapper-core = <&qupv3_0>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+				<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -245,6 +299,10 @@
 		dma-names = "tx", "rx";
 		spi-max-frequency = <50000000>;
 		qcom,wrapper-core = <&qupv3_0>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+				<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -265,6 +323,10 @@
 			<&gpi_dma0 1 4 3 64 0>;
 		dma-names = "tx", "rx";
 		qcom,wrapper-core = <&qupv3_0>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+				<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -287,6 +349,10 @@
 		dma-names = "tx", "rx";
 		spi-max-frequency = <50000000>;
 		qcom,wrapper-core = <&qupv3_0>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+				<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -307,6 +373,10 @@
 			<&gpi_dma0 1 6 3 64 0>;
 		dma-names = "tx", "rx";
 		qcom,wrapper-core = <&qupv3_0>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+				<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -329,6 +399,10 @@
 		dma-names = "tx", "rx";
 		spi-max-frequency = <50000000>;
 		qcom,wrapper-core = <&qupv3_0>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+				<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -354,6 +428,10 @@
 			<&qupv3_se15_default_rtsrx>, <&qupv3_se15_default_tx>;
 		qcom,wakeup-byte = <0xFD>;
 		qcom,wrapper-core = <&qupv3_0>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+				<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -366,7 +444,7 @@
 			<MASTER_QUP_CORE_1 SLAVE_QUP_CORE_1>,
 			<MASTER_QUP_1 SLAVE_EBI1>;
 		iommus = <&apps_smmu 0x43 0x0>;
-		qcom,iommu-dma-addr-pool = <0x40000000 0x10000000>;
+		memory-region = <&qup1_se_iova>;
 		qcom,iommu-geometry = <0x40000000 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 	};
@@ -393,7 +471,7 @@
 			<GIC_SPI 298 IRQ_TYPE_LEVEL_HIGH>;
 		qcom,gpii-mask = <0xff>;
 		qcom,ev-factor = <2>;
-		qcom,iommu-dma-addr-pool = <0x100000 0x100000>;
+		memory-region = <&qup1_gpi_iova>;
 		qcom,gpi-ee-offset = <0x10000>;
 		status = "ok";
 	};
@@ -415,6 +493,10 @@
 			<&gpi_dma1 1 0 3 64 0>;
 		dma-names = "tx", "rx";
 		qcom,wrapper-core = <&qupv3_1>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+				<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -437,6 +519,10 @@
 		dma-names = "tx", "rx";
 		spi-max-frequency = <50000000>;
 		qcom,wrapper-core = <&qupv3_1>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+				<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -457,6 +543,10 @@
 			<&gpi_dma1 1 1 3 64 0>;
 		dma-names = "tx", "rx";
 		qcom,wrapper-core = <&qupv3_1>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+				<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -479,6 +569,10 @@
 		dma-names = "tx", "rx";
 		spi-max-frequency = <50000000>;
 		qcom,wrapper-core = <&qupv3_1>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+				<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -499,6 +593,10 @@
 			<&gpi_dma1 1 2 3 64 0>;
 		dma-names = "tx", "rx";
 		qcom,wrapper-core = <&qupv3_1>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+				<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -521,6 +619,10 @@
 		dma-names = "tx", "rx";
 		spi-max-frequency = <50000000>;
 		qcom,wrapper-core = <&qupv3_1>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+				<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -541,6 +643,10 @@
 			<&gpi_dma1 1 3 3 64 0>;
 		dma-names = "tx", "rx";
 		qcom,wrapper-core = <&qupv3_1>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+				<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -563,6 +669,10 @@
 		dma-names = "tx", "rx";
 		spi-max-frequency = <50000000>;
 		qcom,wrapper-core = <&qupv3_1>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+				<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -583,6 +693,10 @@
 			<&gpi_dma1 1 4 3 64 0>;
 		dma-names = "tx", "rx";
 		qcom,wrapper-core = <&qupv3_1>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+				<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -605,6 +719,10 @@
 		dma-names = "tx", "rx";
 		spi-max-frequency = <50000000>;
 		qcom,wrapper-core = <&qupv3_1>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+				<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -626,6 +744,10 @@
 		dma-names = "tx", "rx";
 		qcom,wrapper-core = <&qupv3_1>;
 		qcom,shared;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+				<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -648,6 +770,10 @@
 		dma-names = "tx", "rx";
 		spi-max-frequency = <50000000>;
 		qcom,wrapper-core = <&qupv3_1>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+				<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -666,6 +792,10 @@
 		pinctrl-1 = <&qupv3_se6_2uart_active>;
 		pinctrl-2 = <&qupv3_se6_2uart_sleep>;
 		qcom,wrapper-core = <&qupv3_1>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+				<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -686,6 +816,10 @@
 			<&gpi_dma1 1 6 3 64 0>;
 		dma-names = "tx", "rx";
 		qcom,wrapper-core = <&qupv3_1>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+				<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -708,6 +842,10 @@
 		dma-names = "tx", "rx";
 		spi-max-frequency = <50000000>;
 		qcom,wrapper-core = <&qupv3_1>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+				<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -728,6 +866,10 @@
 			<&gpi_dma1 1 7 3 64 0>;
 		dma-names = "tx", "rx";
 		qcom,wrapper-core = <&qupv3_1>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+				<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
@@ -750,6 +892,10 @@
 		dma-names = "tx", "rx";
 		spi-max-frequency = <50000000>;
 		qcom,wrapper-core = <&qupv3_1>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+				<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 		status = "disabled";
 	};
 
