@@ -422,8 +422,8 @@
 			<&qupv3_se15_default_rtsrx>, <&qupv3_se15_default_tx>;
 		pinctrl-1 = <&qupv3_se15_ctsrx>, <&qupv3_se15_rts>,
 						<&qupv3_se15_tx>;
-		pinctrl-2 = <&qupv3_se15_ctsrx>, <&qupv3_se15_rts>,
-						<&qupv3_se15_tx>;
+		pinctrl-2 = <&shima_bt_uart_sleep_cts>, <&shima_bt_uart_sleep_rx>,
+			    <&qupv3_se15_rts>, <&qupv3_se15_tx>;
 		pinctrl-3 = <&qupv3_se15_default_cts>,
 			<&qupv3_se15_default_rtsrx>, <&qupv3_se15_default_tx>;
 		qcom,wakeup-byte = <0xFD>;
