@@ -8,6 +8,11 @@ And public attribution of xiaomi platforms(like K9 and so and)
 #include "renoir-audio-overlay.dtsi"
 #include "camera/renoir-sm7350-camera-sensor.dtsi"
 
+&{/aliases} {
+	/* The TFA codec DAI names include the I2C adapter number. */
+	i2c1 = "/soc/qcom,qupv3_1_geni_se@ac0000/i2c@a84000";
+};
+
 /* GENI bandwidth in kB/s for the 1 MHz I2C and SPI engines on QUP0. */
 &qupv3_0 {
 	qcom,geni-to-core-vote = <1 51000>;
