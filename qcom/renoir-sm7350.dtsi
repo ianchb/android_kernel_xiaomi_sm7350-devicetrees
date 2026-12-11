@@ -57,8 +57,9 @@ And public attribution of xiaomi platforms(like K9 and so and)
 &qupv3_se1_i2c {
 	qcom,vote-index = <0 0 0>;
 	status = "ok";
-	tfa98xx_1@34 {
+	renoir_tfa_left: tfa98xx_1@34 {
 		compatible = "tfa,tfa98xx";
+		#sound-dai-cells = <0>;
 		reset-gpio = <&tlmm 15 0>;
 		irq-gpio = <&tlmm 47 0>;
 		spk-sw-gpio = <&tlmm 24 0>;
@@ -71,8 +72,9 @@ And public attribution of xiaomi platforms(like K9 and so and)
 		reg = <0x34>;
 		status = "ok";
 	};
-	tfa98xx_2@35 {
+	renoir_tfa_right: tfa98xx_2@35 {
 		compatible = "tfa,tfa98xx";
+		#sound-dai-cells = <0>;
 		irq-gpio = <&tlmm 84 0>;
 		interrupt-parent = <&tlmm>;
 		interrupts = <84 0>;
