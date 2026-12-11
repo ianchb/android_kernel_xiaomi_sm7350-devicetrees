@@ -1,6 +1,6 @@
 #include "shima-bindings/clock/qcom,audio-ext-clk.h"
 #include "shima-bindings/sound/qcom,bolero-clk-rsc.h"
-#include "shima-bindings/sound/audio-codec-port-types.h"
+#include "shima-bindings/sound/audio-codec-port-types-v2.h"
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 
 &bolero {
