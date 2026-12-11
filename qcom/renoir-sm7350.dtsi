@@ -13,6 +13,10 @@ And public attribution of xiaomi platforms(like K9 and so and)
 	i2c1 = "/soc/qcom,qupv3_1_geni_se@ac0000/i2c@a84000";
 };
 
+&{/soc/qcom,dma-heaps} {
+	xiaomi,legacy-codec2-ion;
+};
+
 /* GENI bandwidth in kB/s for the 1 MHz I2C and SPI engines on QUP0. */
 &qupv3_0 {
 	qcom,geni-to-core-vote = <1 51000>;
