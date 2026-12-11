@@ -1,6 +1,8 @@
 #include "shima-bindings/thermal/thermal_qti.h"
 #include "lahaina-thermal-modem.dtsi"
 
+/* TSENS IDs 16 to 47 and QMI IDs 256 and above provide polling views. */
+
 &qmi_tmd {
 	modem {
 		modem_current: modem_current {
@@ -36,6 +38,7 @@
 
 &soc {
 	qmi-ts-sensors {
+		qcom,polled-sensor-zones;
 		modem {
 			qcom,qmi-sensor-names = "pa",
 						"pa_1",
@@ -261,10 +264,10 @@
 	};
 
 	mdmss-1-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
 		thermal-governor = "step_wise";
-		thermal-sensors = <&tsens1 9>;
+		thermal-sensors = <&tsens1 41>;
 		trips {
 			mdmss1_trip0: mdmss1-trip0 {
 				temperature = <95000>;
@@ -304,10 +307,10 @@
 	};
 
 	mdmss-2-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
 		thermal-governor = "step_wise";
-		thermal-sensors = <&tsens1 10>;
+		thermal-sensors = <&tsens1 42>;
 		trips {
 			mdmss2_trip0: mdmss2-trip0 {
 				temperature = <95000>;
@@ -865,10 +868,10 @@
 	};
 
 	mdmss-0-usr {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
 		thermal-governor = "user_space";
-		thermal-sensors = <&tsens1 8>;
+		thermal-sensors = <&tsens1 24>;
 		trips {
 			active-config0 {
 				temperature = <125000>;
@@ -885,10 +888,10 @@
 	};
 
 	mdmss-1-usr {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
 		thermal-governor = "user_space";
-		thermal-sensors = <&tsens1 9>;
+		thermal-sensors = <&tsens1 25>;
 		trips {
 			active-config0 {
 				temperature = <125000>;
@@ -905,10 +908,10 @@
 	};
 
 	mdmss-2-usr {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
 		thermal-governor = "user_space";
-		thermal-sensors = <&tsens1 10>;
+		thermal-sensors = <&tsens1 26>;
 		trips {
 			active-config0 {
 				temperature = <125000>;
@@ -925,10 +928,10 @@
 	};
 
 	mdmss-3-usr {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
 		thermal-governor = "user_space";
-		thermal-sensors = <&tsens1 11>;
+		thermal-sensors = <&tsens1 27>;
 		trips {
 			active-config0 {
 				temperature = <125000>;
@@ -985,10 +988,10 @@
 	};
 
 	cpu-0-0-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
 		thermal-governor = "step_wise";
-		thermal-sensors = <&tsens0 1>;
+		thermal-sensors = <&tsens0 17>;
 		trips {
 			cpu00_config: cpu00-config {
 				temperature = <110000>;
@@ -1017,10 +1020,10 @@
 	};
 
 	cpu-0-1-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
 		thermal-governor = "step_wise";
-		thermal-sensors = <&tsens0 2>;
+		thermal-sensors = <&tsens0 18>;
 		trips {
 			cpu01_config: cpu01-config {
 				temperature = <110000>;
@@ -1049,10 +1052,10 @@
 	};
 
 	cpu-0-2-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
 		thermal-governor = "step_wise";
-		thermal-sensors = <&tsens0 3>;
+		thermal-sensors = <&tsens0 19>;
 		trips {
 			cpu02_config: cpu02-config {
 				temperature = <110000>;
@@ -1081,9 +1084,9 @@
 	};
 
 	cpu-0-3-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
-		thermal-sensors = <&tsens0 4>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
+		thermal-sensors = <&tsens0 20>;
 		thermal-governor = "step_wise";
 		trips {
 			cpu03_config: cpu03-config {
@@ -1113,9 +1116,9 @@
 	};
 
 	cpu-1-0-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
-		thermal-sensors = <&tsens0 7>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
+		thermal-sensors = <&tsens0 23>;
 		thermal-governor = "step_wise";
 		trips {
 			cpu10_config: cpu10-config {
@@ -1151,9 +1154,9 @@
 	};
 
 	cpu-1-1-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
-		thermal-sensors = <&tsens0 8>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
+		thermal-sensors = <&tsens0 24>;
 		thermal-governor = "step_wise";
 		trips {
 			cpu11_config: cpu11-config {
@@ -1189,9 +1192,9 @@
 	};
 
 	cpu-1-2-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
-		thermal-sensors = <&tsens0 9>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
+		thermal-sensors = <&tsens0 25>;
 		thermal-governor = "step_wise";
 		trips {
 			cpu12_config: cpu12-config {
@@ -1227,9 +1230,9 @@
 	};
 
 	cpu-1-3-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
-		thermal-sensors = <&tsens0 10>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
+		thermal-sensors = <&tsens0 26>;
 		thermal-governor = "step_wise";
 		trips {
 			cpu13_config: cpu13-config {
@@ -1265,9 +1268,9 @@
 	};
 
 	cpu-1-4-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
-		thermal-sensors = <&tsens0 11>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
+		thermal-sensors = <&tsens0 27>;
 		thermal-governor = "step_wise";
 		trips {
 			cpu14_config: cpu14-config {
@@ -1303,9 +1306,9 @@
 	};
 
 	cpu-1-5-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
-		thermal-sensors = <&tsens0 12>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
+		thermal-sensors = <&tsens0 28>;
 		thermal-governor = "step_wise";
 		trips {
 			cpu15_config: cpu15-config {
@@ -1341,9 +1344,9 @@
 	};
 
 	cpu-1-6-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
-		thermal-sensors = <&tsens0 13>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
+		thermal-sensors = <&tsens0 29>;
 		thermal-governor = "step_wise";
 		trips {
 			cpu16_config: cpu16-config {
@@ -1373,9 +1376,9 @@
 	};
 
 	cpu-1-7-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
-		thermal-sensors = <&tsens0 14>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
+		thermal-sensors = <&tsens0 30>;
 		thermal-governor = "step_wise";
 		trips {
 			cpu17_config: cpu17-config {
@@ -1406,9 +1409,9 @@
 
 	gpuss-0-step {
 		polling-delay-passive = <10>;
-		polling-delay = <0>;
+		polling-delay = <250>;
 		thermal-governor = "step_wise";
-		thermal-sensors = <&tsens1 1>;
+		thermal-sensors = <&tsens1 17>;
 		trips {
 			gpuss0_config: active-config0 {
 				temperature = <95000>;
@@ -1430,7 +1433,7 @@
 		polling-delay-passive = <10>;
 		polling-delay = <100>;
 		thermal-governor = "step_wise";
-		thermal-sensors = <&tsens1 2>;
+		thermal-sensors = <&tsens1 18>;
 		trips {
 			gpuss1_config: active-config0 {
 				temperature = <95000>;
@@ -1449,10 +1452,10 @@
 	};
 
 	nspss-0-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
 		thermal-governor = "step_wise";
-		thermal-sensors = <&tsens1 3>;
+		thermal-sensors = <&tsens1 19>;
 		trips {
 			nspss0_trip: nspss0-trip {
 				temperature = <100000>;
@@ -1487,10 +1490,10 @@
 	};
 
 	nspss-1-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
 		thermal-governor = "step_wise";
-		thermal-sensors = <&tsens1 4>;
+		thermal-sensors = <&tsens1 20>;
 		trips {
 			nspss1_trip: nspss1-trip {
 				temperature = <100000>;
@@ -1525,10 +1528,10 @@
 	};
 
 	nspss-2-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
 		thermal-governor = "step_wise";
-		thermal-sensors = <&tsens1 5>;
+		thermal-sensors = <&tsens1 21>;
 		trips {
 			nspss2_trip: nspss2-trip {
 				temperature = <100000>;
@@ -1563,11 +1566,11 @@
 	};
 
 	modem-lte-pa1-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
 		thermal-governor = "step_wise";
 		thermal-sensors = <&qmi_sensor
-				(QMI_MODEM_INST_ID+QMI_PA)>;
+				256>;
 		trips {
 			modem_trip0: modem-trip0 {
 				temperature = <56000>;
@@ -1607,11 +1610,11 @@
 	};
 
 	modem-lte-pa2-step {
-		polling-delay-passive = <0>;
-		polling-delay = <0>;
+		polling-delay-passive = <250>;
+		polling-delay = <250>;
 		thermal-governor = "step_wise";
 		thermal-sensors = <&qmi_sensor
-				(QMI_MODEM_INST_ID+QMI_PA_1)>;
+				257>;
 		trips {
 			modem_pa_fr1_trip0: modem-pa-fr1-trip0 {
 				temperature = <56000>;
