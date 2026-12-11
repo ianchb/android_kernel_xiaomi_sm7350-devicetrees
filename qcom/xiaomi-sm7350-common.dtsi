@@ -254,16 +254,6 @@
 	};
 };
 
-&dai_mi2s2_tx {
-	qcom,msm-mi2s-lines = <1>;
-	pinctrl-names = "default", "sleep";
-	pinctrl-0 = <&tert_mi2s_sck_active &tert_mi2s_ws_active
-			&tert_mi2s_sd0_active>;
-	pinctrl-1 = <&tert_mi2s_sck_sleep &tert_mi2s_ws_sleep
-			&tert_mi2s_sd0_sleep>;
-};
-
-
 &pmk8350_pon {
 	interrupts = <0 0x13 0 IRQ_TYPE_EDGE_RISING>,
 		     <0 0x13 2 IRQ_TYPE_EDGE_RISING>;
