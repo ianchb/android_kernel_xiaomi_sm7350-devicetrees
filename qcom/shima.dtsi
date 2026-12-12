@@ -1113,6 +1113,10 @@
 		compatible = "qcom,tee-shared-memory-bridge";
 	};
 
+	qcom_si_core {
+		compatible = "qcom,si-core";
+	};
+
 	qcom_smcinvoke {
 		compatible = "qcom,smcinvoke";
 	};
