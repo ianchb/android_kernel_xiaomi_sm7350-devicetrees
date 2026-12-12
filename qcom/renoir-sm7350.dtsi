@@ -8,6 +8,15 @@ And public attribution of xiaomi platforms(like K9 and so and)
 #include "renoir-audio-overlay.dtsi"
 #include "camera/renoir-sm7350-camera-sensor.dtsi"
 
+/* Renoir camera supplies use PM8008I only. */
+&pm8008j_chip {
+	status = "disabled";
+};
+
+&pm8008j_ldo {
+	status = "disabled";
+};
+
 &{/aliases} {
 	/* The TFA codec DAI names include the I2C adapter number. */
 	i2c1 = "/soc/qcom,qupv3_1_geni_se@ac0000/i2c@a84000";
