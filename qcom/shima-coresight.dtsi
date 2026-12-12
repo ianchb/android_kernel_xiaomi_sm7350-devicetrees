@@ -1,5 +1,6 @@
 &soc {
 	replicator_qdss: replicator@6046000 {
+		arm,primecell-periphid = <0x000bb909>;
 		compatible = "arm,coresight-dynamic-replicator",
 				"arm,primecell";
 
@@ -8,7 +9,7 @@
 
 		coresight-name = "coresight-replicator-qdss";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		in-ports {
@@ -35,6 +36,7 @@
 	};
 
 	replicator_swao: replicator@6b06000 {
+		arm,primecell-periphid = <0x000bb909>;
 		compatible = "arm,coresight-dynamic-replicator",
 				"arm,primecell";
 
@@ -43,7 +45,7 @@
 
 		coresight-name = "coresight-replicator-swao";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		in-ports {
