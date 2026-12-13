@@ -147,8 +147,6 @@
 		iommus = <&apps_smmu 0x04e0 0>,
 			<&apps_smmu 0x0500 0>;
 
-		qcom,iommu-dma-addr-pool = <0x0 0xffc00000>;
-
 		#address-cells = <1>;
 		#size-cells = <1>;
 		ranges;

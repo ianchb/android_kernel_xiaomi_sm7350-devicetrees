@@ -501,7 +501,7 @@
 		qcom,apps-ch-pipes = <0x0>;
 		qcom,ea-pc = <0x3d0>;
 		iommus = <&apps_smmu 0x2026 0x0>;
-		qcom,iommu-dma-addr-pool = <0x40000000 0x10000000>;
+		memory-region = <&slim_aud_iova>;
 		qcom,iommu-geometry = <0x40000000 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		status = "ok";
@@ -3882,6 +3882,13 @@
 #include "shima-pinctrl.dtsi"
 #include "shima-pm.dtsi"
 #include "lahaina-walt.dtsi"
+&reserved_memory {
+	slim_aud_iova: slim-audio-iova {
+		iommu-addresses = <&slim_aud 0 0x40000000>,
+				  <&slim_aud 0x50000000 0xb0000000>;
+	};
+};
+
 #include "shima-regulators.dtsi"
 #include "shima-qupv3.dtsi"
 #include "shima-gdsc.dtsi"
