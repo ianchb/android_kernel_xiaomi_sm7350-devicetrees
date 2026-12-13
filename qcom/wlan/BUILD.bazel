@@ -8,7 +8,7 @@ devicetree_library(
         ".",
     ],
     deps = [
-        "//soc-repo:dt_includes",
+        "//vendor/xiaomi/sm7350:dt_includes",
     ],
 )
 
