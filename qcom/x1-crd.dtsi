@@ -5,6 +5,7 @@
 
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
 
 &tlmm {
 	eusb6_reset_n: eusb6-reset-n-state {
@@ -47,15 +48,33 @@
 };
 
 &usb_mp_qmpphy0 {
-	status = "okay";
+	status = "disabled";
 };
 
 &usb_mp_qmpphy1 {
-	status = "okay";
+	status = "disabled";
 };
 
 &usb_mp {
 	status = "okay";
+	interrupts-extended = <&intc GIC_SPI 313 IRQ_TYPE_LEVEL_HIGH>,
+				<&intc GIC_SPI 314 IRQ_TYPE_LEVEL_HIGH>,
+				<&intc GIC_SPI 312 IRQ_TYPE_LEVEL_HIGH>,
+				<&pdc 54 IRQ_TYPE_EDGE_RISING>,
+				<&pdc 53 IRQ_TYPE_EDGE_RISING>;
+	interrupt-names = "pwr_event_1", "pwr_event_2", "hs_phy_2",
+				"dp_hs_phy_2", "dm_hs_phy_2";
+
+	qcom,select-utmi-as-pipe-clk;
+	usb@a400000 {
+		phys = <&usb_mp_hsphy0>,
+			<&usb_mp_hsphy1>;
+
+		phy-names = "usb2-0",
+				"usb2-1";
+
+		maximum-speed = "high-speed";
+	};
 };
 
 &pmc8380_f_gpios {
@@ -195,6 +214,54 @@
 
 		regulator-boot-on;
 	};
+
+	vreg_rtmr2_1p15: regulator-rtmr2-1p15 {
+		compatible = "regulator-fixed";
+
+		regulator-name = "VREG_RTMR2_1P15";
+		regulator-min-microvolt = <1150000>;
+		regulator-max-microvolt = <1150000>;
+
+		gpio = <&tlmm 189 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+
+		pinctrl-0 = <&usb2_pwr_1p15_reg_en>;
+		pinctrl-names = "default";
+
+		regulator-boot-on;
+	};
+
+	vreg_rtmr2_1p8: regulator-rtmr2-1p8 {
+		compatible = "regulator-fixed";
+
+		regulator-name = "VREG_RTMR2_1P8";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+
+		gpio = <&tlmm 126 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+
+		pinctrl-0 = <&usb2_pwr_1p8_reg_en>;
+		pinctrl-names = "default";
+
+		regulator-boot-on;
+	};
+
+	vreg_rtmr2_3p3: regulator-rtmr2-3p3 {
+		compatible = "regulator-fixed";
+
+		regulator-name = "VREG_RTMR2_3P3";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+
+		gpio = <&tlmm 187 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+
+		pinctrl-0 = <&usb2_pwr_3p3_reg_en>;
+		pinctrl-names = "default";
+
+		regulator-boot-on;
+	};
 };
 
 &tlmm {
@@ -224,6 +291,91 @@
 		function = "gpio";
 		drive-strength = <2>;
 		bias-disable;
+	};
+
+	rtmr2_default: rtmr2-reset-n-active-state {
+		pins = "gpio185";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	usb2_pwr_1p15_reg_en: usb2-pwr-1p15-reg-en-state {
+		pins = "gpio189";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	usb2_pwr_1p8_reg_en: usb2-pwr-1p8-reg-en-state {
+		pins = "gpio126";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	usb2_pwr_3p3_reg_en: usb2-pwr-3p3-reg-en-state {
+		pins = "gpio187";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+};
+
+&qupv3_se1_i2c {
+	clock-frequency = <400000>;
+
+	status = "okay";
+
+	typec-mux@8 {
+		compatible = "parade,ps8830";
+		reg = <0x8>;
+
+		clocks = <&rpmhcc RPMH_RF_CLK5>;
+
+		vdd-supply = <&vreg_rtmr2_1p15>;
+		vdd33-supply = <&vreg_rtmr2_3p3>;
+		vdd33-cap-supply = <&vreg_rtmr2_3p3>;
+		vddar-supply = <&vreg_rtmr2_1p15>;
+		vddat-supply = <&vreg_rtmr2_1p15>;
+		vddio-supply = <&vreg_rtmr2_1p8>;
+
+		reset-gpios = <&tlmm 185 GPIO_ACTIVE_LOW>;
+
+		pinctrl-0 = <&rtmr2_default>;
+		pinctrl-names = "default";
+
+		retimer-switch;
+		orientation-switch;
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+
+				retimer_usb2_ss_out: endpoint {
+					remote-endpoint = <&usb_port2_dwc3_ss>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+
+				retimer_usb2_ss_in: endpoint {
+					remote-endpoint = <&usb_port2_ssphy_out>;
+				};
+			};
+
+			port@2 {
+				reg = <2>;
+
+				retimer_usb2_configure_in: endpoint {
+					remote-endpoint = <&usb_port2_configure_out>;
+				};
+			};
+		};
 	};
 };
 
@@ -405,6 +557,26 @@
 			};
 		};
 	};
+
+	connector@2 {
+		compatible = "usb-c-connector";
+		reg = <2>;
+		power-role = "dual";
+		data-role = "dual";
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+
+				pmic_glink_port2_hs_in: endpoint {
+					remote-endpoint = <&usb_port2_hs_in>;
+				};
+			};
+		};
+	};
 };
 
 &usb_port0_hs_in {
@@ -477,16 +649,34 @@
 
 &usb2_phy_2 {
 	phys = <&smb2360_2_eusb2_repeater>;
-	status = "disabled";
+	/* default disabled;status inherited "okay" from hamoa_la.dtsi base */
 };
 
 &usb3_phy_2 {
-	status = "disabled";
+	/* default disabled;status inherited "okay" from hamoa_la.dtsi base */
 };
 
 &usb2 {
-	status = "disabled";
-	dwc3@a000000 {
-		dr_mode = "host";
-	};
+	/* default disabled;status inherited "okay" from hamoa_la.dtsi base */
+	usb-role-switch;
+	pinctrl-names = "default";
+	pinctrl-0 = <&usb3phy_portselect_gpio_2>;
+	gpios = <&tlmm 125 0>;
+	qcom,enabled-retimer;
+};
+
+&usb_port2_hs_in {
+	remote-endpoint = <&pmic_glink_port2_hs_in>;
+};
+
+&usb_port2_ssphy_out {
+	remote-endpoint = <&retimer_usb2_ss_in>;
+};
+
+&usb_port2_dwc3_ss {
+	remote-endpoint = <&retimer_usb2_ss_out>;
+};
+
+&usb_port2_configure_out {
+	remote-endpoint = <&retimer_usb2_configure_in>;
 };

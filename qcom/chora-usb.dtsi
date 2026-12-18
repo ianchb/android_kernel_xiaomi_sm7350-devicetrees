@@ -84,7 +84,7 @@
 			xhci-skip-phy-init-quirk;
 			maximum-speed = "high-speed";
 			usb-role-switch;
-			imod-interval-ns = <160000>;
+			imod-interval-ns = <1000000>;
 		};
 
 	};
@@ -125,10 +125,10 @@
 	};
 
 	usb_audio_qmi_dev {
-		compatible = "qcom,usb-audio-qmi-dev";
+		compatible = "qcom,usb-audio-qmi-1ir-dev";
 		iommus = <&apps_smmu 0x80b 0x0>;
 		qcom,iommu-dma = "disabled";
 		qcom,usb-audio-stream-id = <0xb>;
-		qcom,usb-audio-intr-num = <2>;
+		qcom,usb-audio-intr-num = <0>;
 	};
 };

@@ -122,22 +122,7 @@
 	};
 };
 
-&pm8350c_switch0 {
-	qcom,led-mask = <9>; /* Channels 1 & 4 */
-	qcom,symmetry-en;
-};
-
-&pm8350c_switch1 {
-	qcom,led-mask = <6>; /* Channels 2 & 3 */
-	qcom,symmetry-en;
-};
-
-&pm8350c_switch2 {
-	qcom,led-mask = <15>; /* All Channels */
-	qcom,symmetry-en;
-};
-
-&pm8350c_flash {
+&pm8350c_led_flash {
 	status = "ok";
 };
 
@@ -277,9 +262,18 @@
 
 &ucsi {
 	connector {
-		port {
-			usb_port0_connector: endpoint {
-				remote-endpoint = <&usb_port0>;
+		compatible = "usb-c-connector";
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+
+				usb_port0_connector: endpoint {
+					remote-endpoint = <&usb_port0>;
+				};
 			};
 		};
 	};

@@ -4,15 +4,6 @@
  */
 
 &soc {
-	hwevent {
-		compatible = "qcom,coresight-hwevent";
-
-		device-name = "hwevent";
-		coresight-csr = <&csr>;
-		clocks = <&rpmcc RPM_SMD_QDSS_CLK>;
-		clock-names = "apb_pclk";
-	};
-
 	apss_tgu: tgu@9900000 {
 		compatible = "arm,primecell";
 		arm,primecell-periphid = <0x000bb999>;
@@ -90,6 +81,7 @@
 
 		device-name = "tpdm_center";
 		qcom,dsb-element-bits = <32>;
+		qcom,dsb-msrs-num = <16>;
 
 		clocks = <&rpmcc RPM_SMD_QDSS_CLK>;
 		clock-names = "apb_pclk";
@@ -110,6 +102,7 @@
 		reg-names = "tpdm-base";
 
 		device-name = "tpdm_gpu";
+		qcom,dsb-element-bits = <32>;
 		status = "disabled";
 		clocks = <&rpmcc RPM_SMD_QDSS_CLK>;
 		clock-names = "apb_pclk";
@@ -146,13 +139,38 @@
 		qcom,atid-num = <2>;
 		trace-name = "audio-etm0";
 		atid = <40 41>;
-		qcom,inst-id = <5>;
 
 		out-ports {
-			port {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
 				audio_etm0_out_funnel_lpass_lpi: endpoint {
 					remote-endpoint =
 					<&funnel_lpass_lpi_in_audio_etm0>;
+				};
+			};
+			port@1 {
+				reg = <1>;
+				audio_etm0_out_qmi: endpoint {
+				remote-endpoint =
+					<&qmi_in_audio_etm0>;
+				};
+			};
+		};
+	};
+
+	audio-qmi {
+		compatible = "qcom,coresight-qmi";
+		device-name = "qmi_audio";
+		qcom,inst-id = <5>;
+
+		in-ports {
+			port {
+				qmi_in_audio_etm0: endpoint {
+					remote-endpoint =
+						<&audio_etm0_out_qmi>;
 				};
 			};
 		};
@@ -269,6 +287,7 @@
 
 		device-name = "tpdm_west";
 		qcom,dsb-element-bits = <32>;
+		qcom,dsb-msrs-num = <16>;
 
 		clocks = <&rpmcc RPM_SMD_QDSS_CLK>;
 		clock-names = "apb_pclk";
@@ -313,6 +332,7 @@
 		device-name = "tpdm_mapss";
 		qcom,cmb-element-bits = <32>;
 		qcom,dsb-element-bits = <32>;
+		qcom,dsb-msrs-num = <16>;
 
 		clocks = <&rpmcc RPM_SMD_QDSS_CLK>;
 		clock-names = "apb_pclk";
@@ -347,15 +367,43 @@
 		compatible = "qcom,coresight-remote-etm";
 		device-name = "modem_etm0";
 
-		qcom,inst-id = <2>;
+		qcom,atid-num = <2>;
 		atid = <36 37>;
 		trace-name = "modem-etm0";
 
 		out-ports {
-			port {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
 				modem_etm0_out_funnel_in1: endpoint {
 					remote-endpoint =
 					<&funnel_in1_in_modem_etm0>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				modem_etm0_out_qmi: endpoint {
+					remote-endpoint =
+						<&qmi_in_modem_etm0>;
+				};
+			};
+		};
+	};
+
+	modem0-qmi {
+		compatible = "qcom,coresight-qmi";
+
+		device-name = "qmi_modem0";
+		qcom,inst-id = <2>;
+
+		in-ports {
+			port {
+				qmi_in_modem_etm0: endpoint {
+					remote-endpoint =
+						<&modem_etm0_out_qmi>;
 				};
 			};
 		};
@@ -365,7 +413,7 @@
 		compatible = "arm,coresight-etm4x-sysreg";
 		reg = <0x9040000 0x1000>;
 		cpu = <&CPU0>;
-		qcom,tupwr-disable;
+		qcom,skip-power-up;
 		device-name = "etm0";
 
 		clocks = <&rpmcc RPM_SMD_QDSS_CLK>;
@@ -384,7 +432,7 @@
 		compatible = "arm,coresight-etm4x-sysreg";
 		reg = <0x9140000 0x1000>;
 		cpu = <&CPU1>;
-		qcom,tupwr-disable;
+		qcom,skip-power-up;
 		device-name = "etm1";
 
 		clocks = <&rpmcc RPM_SMD_QDSS_CLK>;
@@ -403,7 +451,7 @@
 		compatible = "arm,coresight-etm4x-sysreg";
 		reg = <0x9240000 0x1000>;
 		cpu = <&CPU2>;
-		qcom,tupwr-disable;
+		qcom,skip-power-up;
 		device-name = "etm2";
 
 		clocks = <&rpmcc RPM_SMD_QDSS_CLK>;
@@ -422,7 +470,7 @@
 		compatible = "arm,coresight-etm4x-sysreg";
 		reg = <0x9340000 0x1000>;
 		cpu = <&CPU3>;
-		qcom,tupwr-disable;
+		qcom,skip-power-up;
 		device-name = "etm3";
 
 		clocks = <&rpmcc RPM_SMD_QDSS_CLK>;
@@ -466,6 +514,7 @@
 
 		device-name = "tpdm_llm_silver";
 		qcom,cmb-element-bits = <32>;
+		qcom,cmb-msrs-num = <12>;
 
 		clocks = <&rpmcc RPM_SMD_QDSS_CLK>;
 		clock-names = "apb_pclk";
@@ -487,6 +536,7 @@
 
 		device-name = "tpdm_apss";
 		qcom,dsb-element-bits = <32>;
+		qcom,dsb-msrs-num = <8>;
 
 		clocks = <&rpmcc RPM_SMD_QDSS_CLK>;
 		clock-names = "apb_pclk";
@@ -593,7 +643,6 @@
 		device-name = "tpda_actpm";
 
 		qcom,tpda-atid = <77>;
-		qcom,cmb-elem-size = <0 32>;
 
 		clocks = <&rpmcc RPM_SMD_QDSS_CLK>;
 		clock-names = "apb_pclk";
@@ -632,7 +681,6 @@
 
 
 		qcom,tpda-atid = <66>;
-		qcom,dsb-elem-size = <0 32>;
 
 		clocks = <&rpmcc RPM_SMD_QDSS_CLK>;
 		clock-names = "apb_pclk";
@@ -671,7 +719,6 @@
 		device-name = "tpda_llm_silver";
 
 		qcom,tpda-atid = <72>;
-		qcom,cmb-elem-size = <0 32>;
 
 		clocks = <&rpmcc RPM_SMD_QDSS_CLK>;
 		clock-names = "apb_pclk";
@@ -709,8 +756,6 @@
 		device-name = "tpda_mapss";
 
 		qcom,tpda-atid = <76>;
-		qcom,cmb-elem-size = <0 32>;
-		qcom,dsb-elem-size = <0 32>;
 
 		clocks = <&rpmcc RPM_SMD_QDSS_CLK>;
 		clock-names = "apb_pclk";
@@ -746,7 +791,6 @@
 		reg-names = "funnel-base";
 
 		device-name = "funnel_gpu";
-		qcom,dsb-element-bits = <32>;
 		status = "disabled";
 		clocks = <&rpmcc RPM_SMD_QDSS_CLK>;
 		clock-names = "apb_pclk";
@@ -785,16 +829,6 @@
 		device-name = "tpda";
 
 		qcom,tpda-atid = <65>;
-		qcom,dsb-elem-size = <0 32>,
-						<1 32>,
-						<5 32>,
-						<12 32>,
-						<13 32>,
-						<15 32>;
-		qcom,cmb-elem-size = <7 32>,
-						<8 32>,
-						<10 32>,
-						<15 64>;
 
 		clocks = <&rpmcc RPM_SMD_QDSS_CLK>;
 		clock-names = "apb_pclk";
@@ -921,7 +955,6 @@
 		arm,primecell-periphid = <0x000bb908>;
 		reg = <0x8005000 0x1000>;
 		reg-names = "funnel-base";
-		qcom,dsb-element-bits = <32>;
 
 		device-name = "funnel_qatb";
 
@@ -1207,6 +1240,8 @@
 		iommus = <&apps_smmu 0x0180 0>,
 			<&apps_smmu 0x0160 0>;
 
+		#address-cells = <1>;
+		#size-cells = <1>;
 		qcom,mem_support;
 		qcom,sw-usb;
 		ranges;

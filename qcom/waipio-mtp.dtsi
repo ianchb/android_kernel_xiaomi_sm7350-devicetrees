@@ -79,22 +79,7 @@
 	status = "ok";
 };
 
-&pm8350c_switch0 {
-	qcom,led-mask = <9>; /* Channels 1 & 4 */
-	qcom,symmetry-en;
-};
-
-&pm8350c_switch1 {
-	qcom,led-mask = <6>; /* Channels 2 & 3 */
-	qcom,symmetry-en;
-};
-
-&pm8350c_switch2 {
-	qcom,led-mask = <15>; /* All Channels */
-	qcom,symmetry-en;
-};
-
-&pm8350c_flash {
+&pm8350c_led_flash {
 	status = "ok";
 };
 
@@ -132,32 +117,6 @@
 	#size-cells = <0>;
 
 	status = "ok";
-
-	focaltech@38 {
-		reg = <0x38>;
-		interrupt-parent = <&tlmm>;
-		interrupts = <21 0x2008>;
-		focaltech,reset-gpio = <&tlmm 20 0x00>;
-		focaltech,irq-gpio = <&tlmm 21 0x2008>;
-		focaltech,max-touch-number = <5>;
-		focaltech,display-coords = <0 0 1080 2340>;
-		focaltech,touch-type = "primary";
-
-		vdd-supply = <&L3C>;
-
-		pinctrl-names = "pmx_ts_active", "pmx_ts_suspend","pmx_ts_release";
-		pinctrl-0 = <&ts_active>;
-		pinctrl-1 = <&ts_int_suspend &ts_reset_suspend>;
-		pinctrl-2 = <&ts_release>;
-		focaltech,trusted-touch-mode = "vm_mode";
-		focaltech,touch-environment = "pvm";
-		focaltech,trusted-touch-type = "primary";
-		focaltech,trusted-touch-spi-irq = <754>;
-		focaltech,trusted-touch-io-bases = <0x990000 0x910000>;
-		focaltech,trusted-touch-io-sizes = <0x1000 0x4000>;
-		focaltech,trusted-touch-vm-gpio-list = <&tlmm 16 0 &tlmm 17 0 &tlmm 18 0
-						&tlmm 19 0 &tlmm 20 0 &tlmm 21 0x2008>;
-	};
 
 	synaptics_tcm@20 {
 		compatible = "synaptics,tcm-i2c";
@@ -204,9 +163,18 @@
 
 &ucsi {
 	connector {
-		port {
-			usb_port0_connector: endpoint {
-				remote-endpoint = <&usb_port0>;
+		compatible = "usb-c-connector";
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+
+				usb_port0_connector: endpoint {
+					remote-endpoint = <&usb_port0>;
+				};
 			};
 		};
 	};

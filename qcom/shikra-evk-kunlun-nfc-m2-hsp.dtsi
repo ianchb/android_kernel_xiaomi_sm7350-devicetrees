@@ -4,3 +4,12 @@
  */
 
 #include "shikra-evk.dtsi"
+
+&tlmm {
+	lpi_en_hog: lpi-en-hog {
+		gpio-hog;
+		gpios = <113 GPIO_ACTIVE_HIGH>;
+		output-high;
+		line-name = "lpi-en";
+	};
+};

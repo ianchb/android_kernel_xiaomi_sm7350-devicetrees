@@ -1897,7 +1897,7 @@
 
 		usb_mp: usb@a4f8800 {
 			compatible = "qcom,x1e80100-dwc3-mp",
-				     "qcom,dwc3";
+				     "qcom,dwc3-mp";
 			reg = <0x0 0x0a4f8800 0x0 0x400>;
 
 			clocks = <&gcc GCC_CFG_NOC_USB3_MP_AXI_CLK>,
@@ -1925,8 +1925,17 @@
 					       <200000000>;
 
 			interrupts-extended = <&intc GIC_SPI 313 IRQ_TYPE_LEVEL_HIGH>,
-					      <&intc GIC_SPI 314 IRQ_TYPE_LEVEL_HIGH>;
-			interrupt-names = "pwr_event_1", "pwr_event_2";
+						<&intc GIC_SPI 314 IRQ_TYPE_LEVEL_HIGH>,
+						<&intc GIC_SPI 309 IRQ_TYPE_LEVEL_HIGH>,
+						<&intc GIC_SPI 312 IRQ_TYPE_LEVEL_HIGH>,
+						<&pdc 52 IRQ_TYPE_EDGE_RISING>,
+						<&pdc 51 IRQ_TYPE_EDGE_RISING>,
+						<&pdc 54 IRQ_TYPE_EDGE_RISING>,
+						<&pdc 53 IRQ_TYPE_EDGE_RISING>;
+			interrupt-names = "pwr_event_1", "pwr_event_2",
+						"hs_phy_1",    "hs_phy_2",
+						"dp_hs_phy_1", "dm_hs_phy_1",
+						"dp_hs_phy_2", "dm_hs_phy_2";
 
 			power-domains = <&gcc GCC_USB30_MP_GDSC>;
 
@@ -1936,7 +1945,10 @@
 					<&gem_noc MASTER_APPSS_PROC  &config_noc SLAVE_USB3_MP >;
 			interconnect-names = "usb-ddr", "apps-usb";
 
+			qcom,pm-qos-latency = <2>;
+
 			wakeup-source;
+			qcom,use-eusb2-phy;
 
 			#address-cells = <2>;
 			#size-cells = <2>;
@@ -1963,9 +1975,9 @@
 
 				snps,dis_u2_susphy_quirk;
 				snps,dis_enblslpm_quirk;
-				snps,usb3_lpm_capable;
 				snps,dis-u1-entry-quirk;
 				snps,dis-u2-entry-quirk;
+				xhci-skip-phy-init-quirk;
 
 			};
 		};
@@ -1985,7 +1997,7 @@
 			vdda12-supply = <&L3E>;
 
 			clocks = <&xo_board>,
-				 <&tcsrcc TCSR_USB3_MP0_CLKREF_EN>;
+				 <&rpmhcc RPMH_CXO_CLK>;
 			clock-names = "ref_clk_src",
 				      "ref";
 
@@ -2004,7 +2016,7 @@
 			vdda12-supply = <&L3E>;
 
 			clocks = <&xo_board>,
-				 <&tcsrcc TCSR_USB3_MP1_CLKREF_EN>;
+				 <&rpmhcc RPMH_CXO_CLK>;
 			clock-names = "ref_clk_src",
 				      "ref";
 
@@ -2126,8 +2138,10 @@
 			qcom,core-clk-rate-disconnected = <133333333>;
 
 			interconnect-names = "usb-ddr", "ddr-usb";
-			interconnects = <&aggre1_noc MASTER_USB3_0 0 &mc_virt SLAVE_EBI1 0>,
-					<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_USB3_0 0>;
+			interconnects = <&aggre1_noc MASTER_USB3_0 &mc_virt SLAVE_EBI1>,
+					<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_USB3_0>;
+
+			qcom,pm-qos-latency = <2>;
 
 			wakeup-source;
 			/*
@@ -2221,14 +2235,12 @@
 
 			clocks = <&gcc GCC_USB3_PRIM_PHY_AUX_CLK>,
 				 <&rpmhcc RPMH_CXO_CLK>,
-				 <&tcsrcc TCSR_USB4_1_CLKREF_EN>,
 				 <&gcc GCC_USB3_PRIM_PHY_COM_AUX_CLK>,
 				 <&gcc GCC_USB3_PRIM_PHY_PIPE_CLK_SRC>,
 				 <&usb3_phy_0_wrapper_gcc_usb30_pipe_clk>,
 				 <&gcc GCC_USB3_PRIM_PHY_PIPE_CLK>;
 			clock-names = "aux",
 				      "ref",
-				      "ref_en",
 				      "com_aux",
 				      "pipe_clk_mux",
 				      "pipe_clk_ext_src",
@@ -2322,6 +2334,7 @@
 			qcom,host-poweroff-in-pm-suspend;
 			qcom,default-mode-host;
 			qcom,disable-host-ssphy-powerdown;
+			qcom,force-suspend;
 
 			qcom,dis-sending-cm-l1-quirk;
 			qcom,core-clk-rate = <120000000>;
@@ -2337,6 +2350,9 @@
 			 * deferred probe doesn't run into existing bug in smmu driver.
 			 */
 			dummy-supply = <&apps_smmu>;
+
+			wakeup-source;
+
 			status = "disabled";
 
 			dwc3_4: dwc3@a200000 {
@@ -2441,6 +2457,8 @@
 			interconnects = <&usb_south_anoc MASTER_USB3_1 &mc_virt SLAVE_EBI1>,
 					<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_USB3_1>;
 
+			qcom,pm-qos-latency = <2>;
+
 			wakeup-source;
 
 			/*
@@ -2518,7 +2536,7 @@
 			vdda12-supply = <&L2J>;
 
 			clocks = <&xo_board>,
-				 <&rpmhcc RPMH_CXO_CLK>;
+				 <&tcsrcc TCSR_USB2_1_CLKREF_EN>;
 			clock-names = "ref_clk_src", "ref";
 
 			#phy-cells = <0>;
@@ -2618,15 +2636,20 @@
 			qcom,use-eusb2-phy;
 			qcom,host-poweroff-in-pm-suspend;
 			qcom,default-mode-host;
+			qcom,disable-host-ssphy-powerdown;
+			qcom,force-suspend;
 			qcom,dis-sending-cm-l1-quirk;
 			qcom,core-clk-rate = <200000000>;
 			qcom,core-clk-rate-hs = <66666667>;
 			qcom,core-clk-rate-disconnected = <133333333>;
 
 			interconnect-names = "usb-ddr", "ddr-usb";
-			interconnects = <&usb_south_anoc MASTER_USB3_2 0 &mc_virt SLAVE_EBI1 0>,
-					<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_USB3_2 0>;
+			interconnects = <&usb_south_anoc MASTER_USB3_2 &mc_virt SLAVE_EBI1>,
+					<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_USB3_2>;
 
+			qcom,pm-qos-latency = <2>;
+
+			wakeup-source;
 			/*
 			 * Establish dependency on smmu driver so that depopulate path of
 			 * deferred probe doesn't run into existing bug in smmu driver.
@@ -3041,7 +3064,7 @@
 		/* QRTR MHI entry for SDX35 */
 		qcom,qrtr-mhi-cnss3 {
 			compatible = "qcom,qrtr-mhi";
-			qcom,dev-id = <0x110a>;
+			qcom,dev-id = <0x011a>;
 			qcom,net-id = <0>;
 			qcom,low-latency;
 		};

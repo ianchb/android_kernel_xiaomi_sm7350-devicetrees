@@ -660,18 +660,6 @@
 	vbus_dwc3-supply = <&usb2_vbus_boost_regulator>;
 };
 
-&qupv3_0 {
-	qcom,iommu-dma = "bypass";
-};
-
-&qupv3_1 {
-	qcom,iommu-dma = "bypass";
-};
-
-&qupv3_2 {
-	 qcom,iommu-dma = "bypass";
-};
-
 &hab {
 	mmidgrp200: mmidgrp200 {
 		dma-coherent;

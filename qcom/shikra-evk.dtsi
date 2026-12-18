@@ -503,6 +503,18 @@
 	extcon = <&pm4125_charger>;
 };
 
+&soc {
+	qps615_resx_vreg: qps615_resx_vreg {
+		compatible = "regulator-fixed";
+		regulator-name = "qps615_resx_vreg";
+		gpio = <&tlmm 145 0>;
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		enable-active-high;
+		regulator-enable-ramp-delay = <10000>;
+	};
+};
+
 &i2c3 {
 	status = "ok";
 	#address-cells = <1>;
@@ -584,7 +596,7 @@
 
 	pcie-i2c-phandle = <&pcie0_i2c_ctrl>;
 	qcom,no-client-based-bw-voting;
-
+	vreg-3p3-supply = <&qps615_resx_vreg>;
 	iommu-map = <0x0 &apps_smmu 0x0800 0x1>,
 		<0x100 &apps_smmu 0x0801 0x1>,
 		<0x208 &apps_smmu 0x0802 0x1>,

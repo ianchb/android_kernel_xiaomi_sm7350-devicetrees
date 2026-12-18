@@ -34,6 +34,7 @@ CANOE_BOARDS += \
 		canoe-cdp-st54l-pandeiro-no-l3k-overlay.dtbo \
 		canoe-cdp-st54l-pandeiro-overlay.dtbo \
 		canoe-qrd-st54l-kundu-overlay.dtbo \
+		whale-qrd-st54l-kundu-overlay.dtbo \
 		canoe-qrd-st54l-pandeiro-overlay.dtbo \
 		canoe-rcm-kiwi-overlay.dtbo \
 		canoe-rcm-overlay.dtbo \
@@ -194,6 +195,25 @@ waipio-overlays-dtb-$(CONFIG_ARCH_WAIPIO) += $(WAIPIO_BOARDS) $(WAIPIO_BASE_DTB)
 
 dtb-y += $(waipio-dtb-y) $(waipio-overlays-dtb-y)
 
+DIWALI_BASE_DTB += diwali.dtb diwalip.dtb diwali-lte.dtb diwali-hsp.dtb
+DIWALI_BOARDS += \
+		diwali-rumi-overlay.dtbo \
+		diwali-idp-overlay.dtbo \
+		diwali-atp-overlay.dtbo \
+		diwali-qrd-overlay.dtbo \
+		diwali-idp-amoled-overlay.dtbo \
+		diwali-idp-usbc-overlay.dtbo \
+		diwali-idp-hsp-overlay.dtbo \
+		diwali-idp-nopmi-overlay.dtbo \
+		diwali-qrd-nopmi-overlay.dtbo \
+		diwali-qrd-pm8350b-overlay.dtbo
+
+waipio-dtb-$(CONFIG_ARCH_DIWALI) += \
+	$(call add-overlays, $(DIWALI_BOARDS) ,$(DIWALI_BASE_DTB))
+waipio-overlays-dtb-$(CONFIG_ARCH_DIWALI) += $(DIWALI_BOARDS) $(DIWALI_BASE_DTB)
+
+dtb-y += $(waipio-dtb-y) $(waipio-overlays-dtb-y)
+
 MALABAR_BASE_DTB += malabar.dtb malabar-4gb.dtb
 MALABAR_APQ_BASE_DTB += malabarp.dtb
 
@@ -335,8 +355,8 @@ bengal-overlays-dtb-$(CONFIG_ARCH_SCUBA) += $(SCUBA_BOARDS) $(SCUBA_BASE_DTB)
 dtb-y += $(bengal-dtb-y) $(bengal-overlays-dtb-y)
 
 
-YUPIK_BASE_DTB += yupik-iot.dtb katmai.dtb katmai-fp2.dtb katmai-fp2p5.dtb katmai-fp3.dtb yupik.dtb yupik-hsp.dtb
-YUPIK_APQ_BASE_DTB += yupikp-iot.dtb katmaip.dtb katmaip-fp2.dtb katmaip-fp2p5.dtb katmaip-fp3.dtb  yupikp-hsp.dtb
+YUPIK_BASE_DTB += yupik-iot.dtb katmai.dtb katmai-fp2.dtb katmai-fp2p5.dtb katmai-fp3.dtb katmai-fp4.dtb yupik.dtb yupik-hsp.dtb
+YUPIK_APQ_BASE_DTB += yupikp-iot.dtb katmaip.dtb katmaip-fp2.dtb katmaip-fp2p5.dtb katmaip-fp3.dtb katmaip-fp4.dtb yupikp-hsp.dtb
 
 YUPIK_BOARDS += \
 		yupikp-iot-idp-overlay.dtbo \
@@ -606,7 +626,9 @@ PIKACHU_BOARDS += \
 		pikachus-idp-dtof-overlay.dtbo \
 		pikachups-atp-overlay.dtbo \
 		pikachups-idp-overlay.dtbo \
-		pikachups-idp-dtof-overlay.dtbo
+		pikachups-idp-dtof-overlay.dtbo \
+		pikachu-idp-wcn-v2-overlay.dtbo \
+		pikachup-idp-wcn-v2-overlay.dtbo
 
 NOAPQ_PIKACHU_BOARDS += \
 		pikachu-rumi-overlay.dtbo
@@ -697,9 +719,11 @@ X1P42100_BOARDS += \
 		   x1p42100-canim-qcb-v1-overlay.dtbo \
 		   x1p42100-canim-qcb-v2-overlay.dtbo \
 		   x1p42100-canim-qcb-v3-overlay.dtbo \
+		   x1p42100-canim-qcb-v4-overlay.dtbo \
 		   x1p42100-canim-cdp-v1-overlay.dtbo \
 		   x1p42100-canim-cdp-v2-overlay.dtbo \
-		   x1p42100-canim-cdp-v3-overlay.dtbo
+		   x1p42100-canim-cdp-v3-overlay.dtbo \
+		   x1p42100-canim-cdp-v5-overlay.dtbo
 
 x1p42100-dtb-$(CONFIG_ARCH_X1P42100) += \
 	$(call add-overlays, $(X1P42100_BOARDS),$(X1P42100_BASE_DTB))
@@ -721,20 +745,50 @@ dtb-y += $(x1e80100-dtb-y)
 
 HAMOA_LA_BASE_DTB += hamoa_la.dtb
 
-SHIKRA_BASE_DTB += shikra-cqm.dtb shikra-cqm-fp1.dtb shikra-cqm-fp2.dtb
-SHIKRA_APQ_BASE_DTB += shikra-cqs.dtb shikra-cqs-fp1.dtb shikra-cqs-fp2.dtb
+SHIKRA_BASE_DTB += shikra-cqm.dtb shikra-cqm-fp1.dtb shikra-cqm-fp2.dtb \
+		   shikra-cqm-1gb.dtb \
+		   shikra-cqm-fp1-1gb.dtb \
+		   shikra-cqm-fp2-1gb.dtb \
+		   shikra-cqm-2gb.dtb \
+		   shikra-cqm-fp1-2gb.dtb \
+		   shikra-cqm-fp2-2gb.dtb
+SHIKRA_APQ_BASE_DTB += shikra-cqs.dtb shikra-cqs-fp1.dtb shikra-cqs-fp2.dtb \
+		       shikra-cqs-1gb.dtb \
+		       shikra-cqs-fp1-1gb.dtb \
+		       shikra-cqs-fp2-1gb.dtb \
+		       shikra-cqs-2gb.dtb \
+		       shikra-cqs-fp1-2gb.dtb \
+		       shikra-cqs-fp2-2gb.dtb
 SHIKRA_IQS_BASE_DTB += shikra-iqs.dtb shikra-iqs-fp1.dtb shikra-iqs-fp2.dtb
 
 SHIKRA_BOARDS += \
 		 shikra-evk-kunlun-nfc-overlay.dtbo \
+		 shikra-evk-kunlun-nfc-1gb-overlay.dtbo \
+		 shikra-evk-kunlun-nfc-2gb-overlay.dtbo \
 		 shikra-evk-kunlun-nfc-atp-overlay.dtbo \
+		 shikra-evk-kunlun-nfc-atp-1gb-overlay.dtbo \
+		 shikra-evk-kunlun-nfc-atp-2gb-overlay.dtbo \
 		 shikra-evk-kunlun-nfc-imxcam-overlay.dtbo \
+		 shikra-evk-kunlun-nfc-imxcam-1gb-overlay.dtbo \
+		 shikra-evk-kunlun-nfc-imxcam-2gb-overlay.dtbo \
 		 shikra-evk-kunlun-nfc-m2-hsp-overlay.dtbo \
+		 shikra-evk-kunlun-nfc-m2-hsp-1gb-overlay.dtbo \
+		 shikra-evk-kunlun-nfc-m2-hsp-2gb-overlay.dtbo \
 		 shikra-evk-kunlun-nfc-m2-cologne-overlay.dtbo \
+		 shikra-evk-kunlun-nfc-m2-cologne-1gb-overlay.dtbo \
+		 shikra-evk-kunlun-nfc-m2-cologne-2gb-overlay.dtbo \
 		 shikra-evk-kunlun-nfc-imxcam-m2-hsp-overlay.dtbo \
+		 shikra-evk-kunlun-nfc-imxcam-m2-hsp-1gb-overlay.dtbo \
+		 shikra-evk-kunlun-nfc-imxcam-m2-hsp-2gb-overlay.dtbo \
 		 shikra-evk-kunlun-nfc-imxcam-m2-cologne-overlay.dtbo \
+		 shikra-evk-kunlun-nfc-imxcam-m2-cologne-1gb-overlay.dtbo \
+		 shikra-evk-kunlun-nfc-imxcam-m2-cologne-2gb-overlay.dtbo \
 		 shikra-lite-evk-eSMPS-nfc-overlay.dtbo \
-		 shikra-lite-evk-eSMPS-nfc-imxcam-overlay.dtbo
+		 shikra-lite-evk-eSMPS-nfc-1gb-overlay.dtbo \
+		 shikra-lite-evk-eSMPS-nfc-2gb-overlay.dtbo \
+		 shikra-lite-evk-eSMPS-nfc-imxcam-overlay.dtbo \
+		 shikra-lite-evk-eSMPS-nfc-imxcam-1gb-overlay.dtbo \
+		 shikra-lite-evk-eSMPS-nfc-imxcam-2gb-overlay.dtbo
 
 NOAPQ_SHIKRA_BOARDS += \
 		 shikra-rumi-overlay.dtbo
@@ -850,6 +904,18 @@ canoe_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += canoe-vm-base.dtb \
 				alor-interposer-oemvm-rcm-overlay.dtbo
 
 dtb-y += $(canoe_tuivm-dtb-y)
+
+endif
+endif
+
+ifeq ($(CONFIG_ARCH_WAIPIO), y)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+waipio_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += waipio-vm-cdp.dtb \
+                                waipio-vm-mtp.dtb \
+                                waipio-vm-rumi.dtb \
+                                waipio-vm-qrd.dtb
+
+dtb-y += $(waipio_tuivm-dtb-y)
 
 endif
 endif
@@ -1011,15 +1077,24 @@ SECA_LA_GVM_BOARDS += \
 
 SECA_LA_GVM_BASE_DTB += seca-sdp8-vm-la.dtb
 
+SECA_MULTI_GVM_BOARDS += \
+		seca-sdp8-vm-lv-mt-overlay.dtbo \
+		seca-sdp8-vm-la-mt-overlay.dtbo
+
+SECA_MULTI_GVM_BASE_DTB += seca-sdp8-vm-lv-mt.dtb \
+			seca-sdp8-vm-la-mt.dtb
+
 autogvm-dtb-$(CONFIG_ARCH_QTI_VM) += \
 	$(call add-overlays, $(SA8797P_LA_GVM_BOARDS),$(SA8797P_LA_GVM_BASE_DTB)) \
 	$(call add-overlays, $(SA8797P_MULTI_GVM_BOARDS),$(SA8797P_MULTI_GVM_BASE_DTB)) \
-	$(call add-overlays, $(SECA_LA_GVM_BOARDS),$(SECA_LA_GVM_BASE_DTB))
+	$(call add-overlays, $(SECA_LA_GVM_BOARDS),$(SECA_LA_GVM_BASE_DTB)) \
+	$(call add-overlays, $(SECA_MULTI_GVM_BOARDS),$(SECA_MULTI_GVM_BASE_DTB))
 
 autogvm-overlays-dtb-$(CONFIG_ARCH_QTI_VM) += \
 	$(SA8797P_LA_GVM_BOARDS) $(SA8797P_LA_GVM_BASE_DTB) \
 	$(SA8797P_MULTI_GVM_BOARDS) $(SA8797P_MULTI_GVM_BASE_DTB) \
-	$(SECA_LA_GVM_BOARDS) $(SECA_LA_GVM_BASE_DTB)
+	$(SECA_LA_GVM_BOARDS) $(SECA_LA_GVM_BASE_DTB) \
+	$(SECA_MULTI_GVM_BOARDS) $(SECA_MULTI_GVM_BASE_DTB)
 
 SECA_GH_LA_GVM_QAM_BASE_DTB += \
 	seca-gh-vm-la-qam.dtb \

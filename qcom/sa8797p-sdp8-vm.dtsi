@@ -506,22 +506,34 @@
 			snps,rx-queues-to-use = <10>;
 			snps,rx-sched-sp;
 
-			queue0 {
+			queue9 {
 				snps,dcb-algorithm;
-				snps,map-to-dma-channel = <0x0>;
-				snps,route-up;
+				snps,map-to-dma-channel = <0x9>;
 			};
 
-			queue1 {
+			queue8 {
 				snps,dcb-algorithm;
-				snps,map-to-dma-channel = <0x1>;
-				snps,route-ptp;
+				snps,map-to-dma-channel = <0x8>;
 			};
 
-			queue2 {
-				snps,avb-algorithm;
-				snps,map-to-dma-channel = <0x2>;
-				snps,route-avcp;
+			queue7 {
+				snps,dcb-algorithm;
+				snps,map-to-dma-channel = <0x7>;
+			};
+
+			queue6 {
+				snps,dcb-algorithm;
+				snps,map-to-dma-channel = <0x6>;
+			};
+
+			queue5 {
+				snps,dcb-algorithm;
+				snps,map-to-dma-channel = <0x5>;
+			};
+
+			queue4 {
+				snps,dcb-algorithm;
+				snps,map-to-dma-channel = <0x4>;
 			};
 
 			queue3 {
@@ -530,34 +542,22 @@
 				snps,priority = <0xc>;
 			};
 
-			queue4 {
-				snps,dcb-algorithm;
-				snps,map-to-dma-channel = <0x4>;
+			queue2 {
+				snps,avb-algorithm;
+				snps,map-to-dma-channel = <0x2>;
+				snps,route-avcp;
 			};
 
-			queue5 {
+			queue1 {
 				snps,dcb-algorithm;
-				snps,map-to-dma-channel = <0x5>;
+				snps,map-to-dma-channel = <0x1>;
+				snps,route-ptp;
 			};
 
-			queue6 {
+			queue0 {
 				snps,dcb-algorithm;
-				snps,map-to-dma-channel = <0x6>;
-			};
-
-			queue7 {
-				snps,dcb-algorithm;
-				snps,map-to-dma-channel = <0x7>;
-			};
-
-			queue8 {
-				snps,dcb-algorithm;
-				snps,map-to-dma-channel = <0x8>;
-			};
-
-			queue9 {
-				snps,dcb-algorithm;
-				snps,map-to-dma-channel = <0x9>;
+				snps,map-to-dma-channel = <0x0>;
+				snps,route-up;
 			};
 		};
 
@@ -565,35 +565,7 @@
 			snps,tx-queues-to-use = <10>;
 			snps,tx-sched-sp;
 
-			queue0 {
-				snps,dcb-algorithm;
-			};
-
-			queue1 {
-				snps,dcb-algorithm;
-			};
-
-			queue2 {
-				snps,dcb-algorithm;
-			};
-
-			queue3 {
-				snps,dcb-algorithm;
-			};
-
-			queue4 {
-				snps,dcb-algorithm;
-			};
-
-			queue5 {
-				snps,dcb-algorithm;
-			};
-
-			queue6 {
-				snps,dcb-algorithm;
-			};
-
-			queue7 {
+			queue9 {
 				snps,dcb-algorithm;
 			};
 
@@ -601,7 +573,35 @@
 				snps,dcb-algorithm;
 			};
 
-			queue9 {
+			queue7 {
+				snps,dcb-algorithm;
+			};
+
+			queue6 {
+				snps,dcb-algorithm;
+			};
+
+			queue5 {
+				snps,dcb-algorithm;
+			};
+
+			queue4 {
+				snps,dcb-algorithm;
+			};
+
+			queue3 {
+				snps,dcb-algorithm;
+			};
+
+			queue2 {
+				snps,dcb-algorithm;
+			};
+
+			queue1 {
+				snps,dcb-algorithm;
+			};
+
+			queue0 {
 				snps,dcb-algorithm;
 			};
 		};
@@ -772,3 +772,4 @@
 #include "sa8797p-vm-qupv3.dtsi"
 #include "sa8797p-vm-usb.dtsi"
 #include "sa8797p-sdp8-vm-pcie.dtsi"
+#include "sa8797p-sdp8-vm-sdhci.dtsi"

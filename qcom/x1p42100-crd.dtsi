@@ -23,6 +23,21 @@
 	vreg-3p3-supply = <&wwan_fcpo>;
 };
 
+/*
+ * On Purwa AL (MCN 10-73127-1013), sys_therm_2/3/4/6 thermistors are
+ * DNI'ed and sys_therm_0/1 only have pull-down resistors populated,
+ * so none of them produce a valid temperature. Only sys_therm_5 is
+ * wired to a real NTC.
+ */
+&pmk8550_vadc {
+	/delete-node/ pm8550_sys_therm_0;
+	/delete-node/ pm8550_sys_therm_1;
+	/delete-node/ pm8550_sys_therm_2;
+	/delete-node/ pm8550_sys_therm_3;
+	/delete-node/ pm8550_sys_therm_4;
+	/delete-node/ pm8550_sys_therm_6;
+};
+
 &pmc8380_g {
 	status = "disabled";
 };
