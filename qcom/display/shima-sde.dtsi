@@ -68,6 +68,7 @@
 			"strm0_pixel_clk", "strm1_pixel_clk";
 
 		qcom,pll-revision = "5nm-v1";
+		qcom,pll-clk-factor = <1>;
 		qcom,phy-version = <0x420>;
 		qcom,aux-cfg0-settings = [20 00];
 		qcom,aux-cfg1-settings = [24 13];
